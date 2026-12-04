@@ -7,7 +7,7 @@
     },
     {
       "run": "provider-checked",
-      "finding": "Actual pinned Codex model returned a law accepted by the real checker.",
+      "finding": "A real Codex response was accepted by the real checker. Its preliminary model label was not independently verified and establishes no held-out efficacy or continued model availability.",
       "usage": [
         {
           "call": 0,
