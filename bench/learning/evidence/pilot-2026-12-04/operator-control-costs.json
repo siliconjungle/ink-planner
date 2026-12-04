@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "scope": "Development/availability controls only; never added to held-out performance measurements",
+  "calls": 6,
+  "known_input_tokens": 67666,
+  "known_output_tokens": 895,
+  "unknown_usage_calls": 0,
+  "elapsed_ns": 36524095082,
+  "dollar_cost": null,
+  "pricing": "ChatGPT-account invoice rate unavailable; known token sums are not a complete bill",
+  "receipts": [
+    {
+      "path": "provider-positive-control/usage.json",
+      "call": 0,
+      "status": "returned"
+    },
+    {
+      "path": "provider-negative-control/usage.json",
+      "call": 0,
+      "status": "failed"
+    },
+    {
+      "path": "post-freeze-provider-controls/learning-provider-preflight/usage.json",
+      "call": 0,
+      "status": "failed"
+    },
+    {
+      "path": "post-freeze-provider-controls/learning-provider-catalogue-control/usage.json",
+      "call": 0,
+      "status": "returned"
+    },
+    {
+      "path": "post-freeze-provider-controls/learning-provider-preflight-v2/usage.json",
+      "call": 0,
+      "status": "failed"
+    },
+    {
+      "path": "post-freeze-provider-controls/learning-provider-preflight-v2/usage.json",
+      "call": 1,
+      "status": "failed"
+    }
+  ]
+}

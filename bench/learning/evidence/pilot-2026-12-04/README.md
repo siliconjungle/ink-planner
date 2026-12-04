@@ -30,6 +30,7 @@ Both LLM trials rejected the pinned `gpt-6.1-sol` model with `model_not_in_acces
 - Shared cold discovery-index preparation: 94.70 seconds, reported separately for amortisation. Private indexes are independent COW clones on this host; logical/allocated byte reports are not unique physical-storage measurements.
 - Inference records include calls, elapsed time, input/output/cached tokens when supplied. ChatGPT-account dollar rates are unavailable and remain null. Provider-rejected calls have unknown token use rather than an invented zero.
 - Host/compiler-meter toolchain: `host.json`. All failed attempts and sampled storage receipts remain in the exported evidence.
+- Separate development/provider controls: `operator-control-costs.json` totals the recorded control calls, known input/output tokens and elapsed time. These are reported separately from the frozen online comparison and are not treated as free model setup.
 
 ## Controls and limitations
 
@@ -44,3 +45,14 @@ The new `check_provider.py` smoke command exists to expose access/format/checker
 `frozen-pilot/` contains the manifest, exact frozen settings, fitted model, retrieval closure, training/calibration outcomes, all eight validation trials, checker attempts, provider errors, and fresh-process runtime samples. Large files use deterministic gzip; `inventory.json` hashes the original bytes. Rebuild private indexes and generated programs from the pinned source. The durable `../../evaluation-ledger.sqlite` remains separate from disposable run outputs.
 
 Future acceptance requires fresh whole projects and transformation families, at least three projects and three predeclared repetitions, an active learned mechanism, and the stated nonregression/improvement gates. Stabilise the provider and collect richer trajectories before considering LLM fine-tuning.
+
+## Integrated verification
+
+Distribution main revision `f31ddfef783e89e132033f99ade0972cb35ae027`
+passed [all 21 CI jobs](https://github.com/siliconjungle/ink-lang/actions/runs/47261827441),
+including the final aggregate coverage gate and the new benchmark isolation,
+budget and real proof-repair checks. `ci.json` retains the complete job/step
+receipt. The distribution pins implementation
+`abd2809ff7248f8beecdcb234309278b0470d9dc`; later planner commits add evidence,
+documentation and the separate provider smoke command. The `ink_planner`, `tests`
+and package configuration bytes remain identical to that tested implementation.
