@@ -600,3 +600,10 @@ readbacks. Fresh processes and disjoint normalized holdout inputs are mandatory
 for its default comparison. It exports canonical timing-only observation proposals;
 whole-browser peak memory remains unknown. This does not enable automatic GPU
 selection, transfer CPU costs, or change the runtime baseline.
+
+## Inner-search research prototype
+
+[Bounded premise advice and checked bridge reuse](docs/inner-search-advice.md) are
+opt-in prototypes. The [held-out evaluation](docs/inner-search-evaluation.md)
+did not meet the merge gate; this branch does not establish a production
+planning-time improvement.

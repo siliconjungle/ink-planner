@@ -24,7 +24,64 @@
     {
       "path": "research/rewrite_search.py",
       "reason": "Required planner source, regression fixture or exact test dependency"
+    },
+    {
+      "path": "bench/inner_search.py",
+      "reason": "Prototype source, exact reproduction procedure or selected positive/negative evaluation evidence"
+    },
+    {
+      "path": "docs/inner-search-advice.md",
+      "reason": "Prototype source, exact reproduction procedure or selected positive/negative evaluation evidence"
+    },
+    {
+      "path": "docs/inner-search-evaluation.md",
+      "reason": "Prototype source, exact reproduction procedure or selected positive/negative evaluation evidence"
+    },
+    {
+      "path": "docs/evidence/inner-search-2026-12-04",
+      "reason": "Prototype source, exact reproduction procedure or selected positive/negative evaluation evidence"
     }
   ],
-  "safe_to_remove": []
+  "safe_to_remove": [
+    {
+      "path": "build/inner-search-heldout",
+      "reason": "Completed owned validation outputs; required scripts and small selected receipts retained in Git"
+    },
+    {
+      "path": "build/inner-search-heldout-py312",
+      "reason": "Completed owned validation outputs; required scripts and small selected receipts retained in Git"
+    },
+    {
+      "path": "build/inner-advice-bridge-integration",
+      "reason": "Completed owned validation outputs; required scripts and small selected receipts retained in Git"
+    },
+    {
+      "path": "build/inner-advice-bridge-integration-py312",
+      "reason": "Completed owned validation outputs; required scripts and small selected receipts retained in Git"
+    },
+    {
+      "path": "build/test-layout",
+      "reason": "Completed owned validation layout, isolated dependency wheels or superseded test log; exact commands and selected green receipts retained in Git"
+    },
+    {
+      "path": "build/test-deps",
+      "reason": "Completed owned validation layout, isolated dependency wheels or superseded test log; exact commands and selected green receipts retained in Git"
+    },
+    {
+      "path": "build/test-deps-pinned",
+      "reason": "Completed owned validation layout, isolated dependency wheels or superseded test log; exact commands and selected green receipts retained in Git"
+    },
+    {
+      "path": "build/full-suite-py312.log",
+      "reason": "Completed owned validation layout, isolated dependency wheels or superseded test log; exact commands and selected green receipts retained in Git"
+    },
+    {
+      "path": "build/full-suite-layout-py312.log",
+      "reason": "Completed owned validation layout, isolated dependency wheels or superseded test log; exact commands and selected green receipts retained in Git"
+    },
+    {
+      "path": "build/inner-search-final-py312",
+      "reason": "Completed final measurement; all samples and source fingerprints retained in Git"
+    }
+  ]
 }

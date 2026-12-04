@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "compiler_sha256": "d747bf25e7f441f7056f66fbac0c1f0054c124a2e2051204e6c4a5c203f4b17a",
+  "advice": {
+    "ordinary_attempts": 4,
+    "advised_attempts": 3,
+    "ordinary_steps": 0,
+    "advised_steps": 1
+  },
+  "bridges": {
+    "discovered": [
+      "4ca52ba6775d6425392061e1a4821e1cb519bb90d61cfbee13346753dd5226b2",
+      "7ebf110daf799558806304992bd0d653c8e42b26bdbef707cafc1d2aeaeb9e1b"
+    ],
+    "reused": [
+      "4ca52ba6775d6425392061e1a4821e1cb519bb90d61cfbee13346753dd5226b2",
+      "7ebf110daf799558806304992bd0d653c8e42b26bdbef707cafc1d2aeaeb9e1b"
+    ],
+    "baseline_steps": 5,
+    "reused_steps": 3,
+    "different_module": true,
+    "independently_checked_widths": [
+      "U32",
+      "U64"
+    ],
+    "canonical_forgery_rejected": true
+  },
+  "scope": "Designed functional controls with real checker replay; not held-out performance evidence"
+}

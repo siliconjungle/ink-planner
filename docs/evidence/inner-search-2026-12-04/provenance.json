@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "distribution_revision": "fa8a03c2148a3a29f4de2f992dc2ede38255d49f",
+  "planner_base_revision": "c3e7ae6aadf8ab226481452c1e2065fa0c95b07b",
+  "knowledge_prototype_revision": "c5a834381f3ed7f05ea13344fa23d795065ca481",
+  "compiler_sha256": "d747bf25e7f441f7056f66fbac0c1f0054c124a2e2051204e6c4a5c203f4b17a",
+  "compiler_scope": "Existing unchanged frozen binary; not a freshly built main compiler",
+  "support_view_sha256": "143a968a15a2aa561826e38b33491ceb773f6639d75c45be9a22432d43aedd4d"
+}

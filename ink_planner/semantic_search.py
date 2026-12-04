@@ -302,13 +302,28 @@ def condition_proof(goal, catalogue, depth=0, active=None, work=None):
             if any(p != 'Normalize' for p in proofs): return {'Congruence': proofs}
     return 'Normalize'
 
-def condition_candidates(goal,catalogue,limit=4,depth=0,active=None,work=None):
+def condition_candidates(goal,catalogue,limit=4,depth=0,active=None,work=None,advice=None,premises=(),remaining_checks=0,_advised_lane=False):
     """Bounded alternative certificates, never evidence that a premise is true.
 
     A first matching support lemma may have unprovable conditions. Do not let
     that untrusted proposal hide a later usable lemma or congruence proof.
     """
     active=set()if active is None else active;work=[4096]if work is None else work
+    if advice is not None and depth==0 and not _advised_lane:
+        # Reserve half the construction work and every other unique proof slot
+        # for the original search, even when all advised weights are hostile.
+        ordinary_work=[work[0]//2];advised_work=[work[0]-ordinary_work[0]]
+        ordinary=condition_candidates(goal,catalogue,limit,depth,active,ordinary_work)
+        guided=condition_candidates(goal,catalogue,limit,depth,active,advised_work,advice,premises,remaining_checks,True)
+        work[0]=ordinary_work[0]+advised_work[0]
+        lanes=[iter(ordinary),iter(guided)];result=['Normalize']if limit>0 else[];seen={key('Normalize')};position=0
+        while len(result)<limit:
+            lane=position%2;position+=1
+            value=next((p for p in lanes[lane]if key(p)not in seen),None)
+            if value is None:value=next((p for p in lanes[1-lane]if key(p)not in seen),None)
+            if value is None:break
+            result.append(value);seen.add(key(value))
+        return result
     fingerprint=key(goal)
     if depth>=128 or fingerprint in active or work[0]<=0:return ['Normalize']
     active=active|{fingerprint};work[0]-=1;result=[];seen=set()
@@ -319,16 +334,21 @@ def condition_candidates(goal,catalogue,limit=4,depth=0,active=None,work=None):
     for fact in catalogue.get('certificates',[]):
         if fact['goal']==goal:add(fact['proof'])
         if len(result)>=limit:return result
-    for ident,law in catalogue['objects'].items():
+    rows=None
+    if advice is not None:
+        rows=advice.candidates(goal,catalogue['objects'],match,substitute,work)
+        if rows is not None:rows=advice.order(goal,rows,premises,remaining_checks,limit-len(result))
+    if rows is None:rows=((ident,law,None)for ident,law in catalogue['objects'].items())
+    for ident,law,matched in rows:
         if work[0]<=0 or len(result)>=limit:break
-        work[0]-=1;args={}
-        if not match(law['from'],goal['from'],law['params'],args)or set(args)!=set(law['params'])or substitute(law['to'],args)!=goal['to']:continue
-        choices=[condition_candidates(dict(**{'from':substitute(c['from'],args),'to':substitute(c['to'],args)}),catalogue,limit,depth+1,active,work)for c in law['conditions']]
-        for premises in itertools.islice(itertools.product(*choices),limit-len(result)):
-            add({'Use':dict(law=ident,arguments=dict(sorted(args.items())),premises=list(premises))})
+        work[0]-=1;args={}if matched is None else matched
+        if matched is None and (not match(law['from'],goal['from'],law['params'],args)or set(args)!=set(law['params'])or substitute(law['to'],args)!=goal['to']):continue
+        choices=[condition_candidates(dict(**{'from':substitute(c['from'],args),'to':substitute(c['to'],args)}),catalogue,limit,depth+1,active,work,advice,premises,remaining_checks)for c in law['conditions']]
+        for premise_proofs in itertools.islice(itertools.product(*choices),limit-len(result)):
+            add({'Use':dict(law=ident,arguments=dict(sorted(args.items())),premises=list(premise_proofs))})
     left,right=goal['from'],goal['to'];ln,rn=left['node'],right['node']
     if len(result)<limit and left['sort']==right['sort']and isinstance(ln,dict)and isinstance(rn,dict)and 'Op'in ln and 'Op'in rn and ln['Op'][0]==rn['Op'][0]and len(children(left))==len(children(right)):
-        choices=[condition_candidates(dict(**{'from':a,'to':b}),catalogue,limit,depth+1,active,work)for a,b in zip(children(left),children(right))]
+        choices=[condition_candidates(dict(**{'from':a,'to':b}),catalogue,limit,depth+1,active,work,advice,premises,remaining_checks)for a,b in zip(children(left),children(right))]
         for proofs in itertools.islice(itertools.product(*choices),limit-len(result)):
             if any(p!='Normalize'for p in proofs):add({'Congruence':list(proofs)})
     return result
@@ -364,7 +384,7 @@ def guarded_again(body, path, condition):
     return found or (isinstance(n,dict) and n.get('Op',[None])[0]=='call:choose' and n['Op'][1][0]==condition)
 
 
-def search(subject, catalogue, check, budget=4096, width=16, rounds=None, operation_costs=None, core_program=None, diverse=True, strategy="memo", memory_bytes=256_000_000, time_seconds=600, alternatives=None, policy=None, neighbourhood=None, refresh=None, near_misses=None, reason=None, context_bodies=None):
+def search(subject, catalogue, check, budget=4096, width=16, rounds=None, operation_costs=None, core_program=None, diverse=True, strategy="memo", memory_bytes=256_000_000, time_seconds=600, alternatives=None, policy=None, neighbourhood=None, refresh=None, near_misses=None, reason=None, context_bodies=None,inner_advice=None):
     """`near_misses` optionally records matched-but-unadmitted proposals and
     `reason` returns the checker's last rejection message. Both are diagnostics
     only: they never change ordering, admission or the selected result."""
@@ -542,12 +562,20 @@ def search(subject, catalogue, check, budget=4096, width=16, rounds=None, operat
             checked += 1
             candidate = (score, updated, proposal, fingerprint, law, args)
             def admit(proof):
-                return check(proof) if policy is None else policy.check(candidate, initial, check, proof)
+                answer=check(proof) if policy is None else policy.check(candidate, initial, check, proof)
+                if inner_advice is not None:inner_advice.observe(proof,answer)
+                return answer
             if not admit(proposal):
                 rejected += 1
                 step = proposal[-1]
                 first_reason = last_reason()
-                choices=[condition_candidates(dict(**{'from':substitute(c['from'],args),'to':substitute(c['to'],args)}),catalogue)for c in law['conditions']]
+                # Source facts are advisory input only. The checker derives the
+                # actual site context again for every complete application.
+                facts=next((site['conditions']for site in subject.get('contexts',{}).get(proposal[-1]['function'],())if site['path']==proposal[-1]['path']),())
+                # Original site paths need not denote the same scope after a
+                # rewrite of this function. Do not label stale facts current.
+                if any(step['function']==proposal[-1]['function']for step in proposal[:-1]):facts=()
+                choices=[condition_candidates(dict(**{'from':substitute(c['from'],args),'to':substitute(c['to'],args)}),catalogue,advice=inner_advice,premises=facts,remaining_checks=budget-checked)for c in law['conditions']]
                 accepted=False
                 for premises in itertools.islice(itertools.product(*choices),16):
                     premises=list(premises)
@@ -588,6 +616,7 @@ def search(subject, catalogue, check, budget=4096, width=16, rounds=None, operat
     receipt['serialization_cache']=dict(hits=module_keys.hits,misses=module_keys.misses,retained_bytes=module_keys.bytes,byte_limit=module_keys.byte_limit,scope='Exact JSON function-body keys; immutable sharing only; no proof authority')
     receipt["memo"]=dict(strategy=strategy,states=len(seen),edges=len(memo_edges),deferred=len(deferred),rounds=iteration,memory_exhausted=memory_exhausted,timed_out=timed_out,retained_memo_bytes=memo_bytes,dropped_proposals=dropped,scope="Exact typed term states; admitted edges only; no hash grants proof authority")
     receipt['matching'] = matcher.receipt()
+    if inner_advice is not None:receipt['inner_advice']=inner_advice.receipt()
     receipt['beam_diversity'] = dict(enabled=diverse, dimensions=list(dimensions),
         initial=profile(start), selected=profile(best[1]), scope='Untrusted source-work hypotheses; no timing or proof authority')
     if component_model is not None:
@@ -815,12 +844,20 @@ def main():
     a.add_argument('--selfhost-endpoint',help='optional loopback compiled-Ink score service; errors retain local ranking')
     a.add_argument('--discovery-accelerator',action='store_true',help='opt-in authenticated in-memory Bloom/learned discovery index')
     a.add_argument('--ann-hints',action='store_true',help='opt-in HNSW structural neighbourhood ordering; requires optional ann extra')
+    a.add_argument('--inner-advice',action='store_true',help='bounded premise-proof retrieval and ordering with reserved ordinary slots')
+    a.add_argument('--inner-advice-model',type=Path,help='bounded JSON linear weights; requires --inner-advice')
+    a.add_argument('--support-view',type=Path,help='additional ordinary proof closure, freshly checked in this source module')
     a.add_argument('--diagnostics',type=Path,help='write untrusted near-miss observations (matched laws the checker did not admit)')
     a.add_argument('--egraph',action='store_true',help='also run equality saturation and keep its checked chain when cheaper')
     a.add_argument('--egraph-nodes',type=int,default=4000)
     a.add_argument('--modular-cache',type=Path,help='plan each function separately, reusing cached per-function chains as hints')
     a.add_argument('--modular-prefixes-only',action='store_true',help='stream only the checked selected prefix after each function; requires --modular-cache')
     args = a.parse_args()
+    if args.inner_advice_model and not args.inner_advice:a.error('--inner-advice-model requires --inner-advice')
+    inner_advice=None
+    if args.inner_advice:
+        from ink_planner.inner_advice import InnerAdvice
+        inner_advice=InnerAdvice.load(args.inner_advice_model)if args.inner_advice_model else InnerAdvice()
     if args.modular_prefixes_only and not args.modular_cache:a.error('--modular-prefixes-only requires --modular-cache')
     def write_diagnostics(value):
         if args.diagnostics:
@@ -831,6 +868,13 @@ def main():
     from ink_planner.stochastic_search import search_restarts
     search_options=None if args.search_strategy=='baseline' else dict(strategy=args.search_strategy,seed=args.search_seed,restarts=args.search_restarts,selfhost_endpoint=args.selfhost_endpoint)
     if args.ann_hints:search_options={**(search_options or {}),'ann_hints':True,'ann_schema':'ink-structural-sketch-v1-64'}
+    if inner_advice is not None:search_options={**(search_options or {}),'inner_advice':inner_advice.receipt()['model']}
+    support=None
+    if args.support_view:
+        with args.support_view.open('rb')as source:support_bytes=source.read(16_000_001)
+        if len(support_bytes)>16_000_000:a.error('support view byte budget')
+        support=json.loads(support_bytes)
+        search_options={**(search_options or {}),'support_view_sha256':hashlib.sha256(support_bytes).hexdigest()}
     if args.selfhost_endpoint and args.search_strategy=='baseline':a.error('selfhost endpoint requires stochastic search')
     if args.selfhost_endpoint:
         from ink_planner.selfhost import Scorer
@@ -914,9 +958,13 @@ def main():
         roots = applicable_roots(store, roots, core_program, subject, fetched)
         discovery = discovery_objects(store, roots, fetched)
         del fetched
+        if support is not None:
+            support_path=tmp/'support-view.json';support_path.write_text(json.dumps(support,separators=(',',':')))
+            subprocess.run([compiler,'knowledge-check',args.core.resolve(),support_path],check=True,capture_output=True)
+            discovery.update(support['objects']);roots=sorted(set(roots)|set(support['roots']))
         original_snapshot_id = store.snapshot_id
         catalogue_source=store
-        if generated:
+        if generated or support is not None:
             # An immutable derived catalogue transports proposals and exact
             # dependencies. Membership remains distinct from mathematical admission.
             discovery.update(generated)
@@ -1018,7 +1066,7 @@ def main():
                     engine=options.pop('strategy')
                     return search_restarts(search,local_subject,local_catalogue,local_check,
                         strategy=args.search_strategy,seed=args.search_seed,restarts=args.search_restarts,scorer=scorer,
-                        neighbourhood=neighbourhood,engine_strategy=engine,**options)
+                        neighbourhood=neighbourhood,engine_strategy=engine,inner_advice=inner_advice,**options)
                 applications, receipt = modular_plan(subject, catalogue, check, modular_search, core_program, args.modular_cache, context,
                     budget=budget, time_seconds=time_seconds, operation_costs=operation_costs, rounds=args.rounds,
                     prefixes_only=args.modular_prefixes_only, core_program=core_program, width=args.width, memory_bytes=args.memory_bytes, strategy=args.strategy,
@@ -1045,7 +1093,7 @@ def main():
                     strategy=args.search_strategy, seed=args.search_seed, restarts=args.search_restarts, scorer=scorer,
                     operation_costs=operation_costs, rounds=args.rounds, core_program=core_program,neighbourhood=neighbourhood,engine_strategy=args.strategy,
                     width=args.width,memory_bytes=args.memory_bytes,time_seconds=time_seconds,alternatives=alternatives,refresh=refresh,
-                    near_misses=near_misses,reason=lambda:checker.last_error)
+                    near_misses=near_misses,reason=lambda:checker.last_error,inner_advice=inner_advice)
             receipt['incremental_discovery']=dict(visited_states=len(refreshed),batches=refresh_receipts,
                 scope='Reinstantiate ordinary database authoring data on admitted intermediate syntax; each complete application chain replayed')
             if saturation is not None:
