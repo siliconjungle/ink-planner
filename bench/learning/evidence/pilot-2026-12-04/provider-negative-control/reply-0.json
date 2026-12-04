@@ -1,0 +1,1 @@
+{"candidate_json":"{\"params\":{\"x\":{\"Value\":\"U32\"}},\"conditions\":[],\"from\":{\"Op\":{\"op\":\"Add\",\"args\":[{\"Free\":\"x\"},{\"Word\":0}]}},\"to\":{\"Free\":\"x\"},\"proof\":\"Normalize\",\"dependencies\":[]}"}

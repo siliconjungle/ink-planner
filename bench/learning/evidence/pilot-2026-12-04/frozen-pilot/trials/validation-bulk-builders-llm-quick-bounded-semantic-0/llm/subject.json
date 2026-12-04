@@ -1,0 +1,907 @@
+{
+  "schema": 1,
+  "semantics": "ink-semantic-terms-v1",
+  "input_core_sha256": "c124900bedeac57dfe5dddb8d0f0c52450d4e8922d97196a0777f4cdd4f2b543",
+  "functions": {
+    "@action/ready/0": {
+      "sort": {
+        "Value": "U32"
+      },
+      "node": {
+        "Word": 1
+      }
+    },
+    "append": {
+      "sort": {
+        "Value": {
+          "List": "U32"
+        }
+      },
+      "node": {
+        "Op": [
+          "call:foldr",
+          [
+            {
+              "sort": {
+                "Value": {
+                  "List": "U32"
+                }
+              },
+              "node": {
+                "Free": "xs"
+              }
+            },
+            {
+              "sort": {
+                "Value": {
+                  "List": "U32"
+                }
+              },
+              "node": {
+                "Free": "suffix"
+              }
+            },
+            {
+              "sort": {
+                "Arrow": [
+                  {
+                    "Value": "U32"
+                  },
+                  {
+                    "Arrow": [
+                      {
+                        "Value": {
+                          "List": "U32"
+                        }
+                      },
+                      {
+                        "Value": {
+                          "List": "U32"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "node": {
+                "Lambda": {
+                  "sort": {
+                    "Arrow": [
+                      {
+                        "Value": {
+                          "List": "U32"
+                        }
+                      },
+                      {
+                        "Value": {
+                          "List": "U32"
+                        }
+                      }
+                    ]
+                  },
+                  "node": {
+                    "Lambda": {
+                      "sort": {
+                        "Value": {
+                          "List": "U32"
+                        }
+                      },
+                      "node": {
+                        "Op": [
+                          "method:concat",
+                          [
+                            {
+                              "sort": {
+                                "Value": {
+                                  "List": "U32"
+                                }
+                              },
+                              "node": {
+                                "Bound": 0
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": {
+                                  "List": "U32"
+                                }
+                              },
+                              "node": {
+                                "Op": [
+                                  "method:freeze",
+                                  [
+                                    {
+                                      "sort": {
+                                        "Value": {
+                                          "Buffer": "U32"
+                                        }
+                                      },
+                                      "node": {
+                                        "Op": [
+                                          "call:buffer_fill",
+                                          [
+                                            {
+                                              "sort": {
+                                                "Value": "U32"
+                                              },
+                                              "node": {
+                                                "Word": 1
+                                              }
+                                            },
+                                            {
+                                              "sort": {
+                                                "Value": "U32"
+                                              },
+                                              "node": {
+                                                "Op": [
+                                                  "binary:+",
+                                                  [
+                                                    {
+                                                      "sort": {
+                                                        "Value": "U32"
+                                                      },
+                                                      "node": {
+                                                        "Bound": 1
+                                                      }
+                                                    },
+                                                    {
+                                                      "sort": {
+                                                        "Value": "U32"
+                                                      },
+                                                      "node": {
+                                                        "Word": 1
+                                                      }
+                                                    }
+                                                  ]
+                                                ]
+                                              }
+                                            }
+                                          ]
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        ]
+      }
+    },
+    "collect": {
+      "sort": {
+        "Value": {
+          "List": "U32"
+        }
+      },
+      "node": {
+        "Op": [
+          "call:foldr",
+          [
+            {
+              "sort": {
+                "Value": {
+                  "List": "U32"
+                }
+              },
+              "node": {
+                "Free": "xs"
+              }
+            },
+            {
+              "sort": {
+                "Value": {
+                  "List": "U32"
+                }
+              },
+              "node": {
+                "Free": "suffix"
+              }
+            },
+            {
+              "sort": {
+                "Arrow": [
+                  {
+                    "Value": "U32"
+                  },
+                  {
+                    "Arrow": [
+                      {
+                        "Value": {
+                          "List": "U32"
+                        }
+                      },
+                      {
+                        "Value": {
+                          "List": "U32"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "node": {
+                "Lambda": {
+                  "sort": {
+                    "Arrow": [
+                      {
+                        "Value": {
+                          "List": "U32"
+                        }
+                      },
+                      {
+                        "Value": {
+                          "List": "U32"
+                        }
+                      }
+                    ]
+                  },
+                  "node": {
+                    "Lambda": {
+                      "sort": {
+                        "Value": {
+                          "List": "U32"
+                        }
+                      },
+                      "node": {
+                        "Op": [
+                          "method:concat",
+                          [
+                            {
+                              "sort": {
+                                "Value": {
+                                  "List": "U32"
+                                }
+                              },
+                              "node": {
+                                "Op": [
+                                  "method:freeze",
+                                  [
+                                    {
+                                      "sort": {
+                                        "Value": {
+                                          "Buffer": "U32"
+                                        }
+                                      },
+                                      "node": {
+                                        "Op": [
+                                          "call:buffer_fill",
+                                          [
+                                            {
+                                              "sort": {
+                                                "Value": "U32"
+                                              },
+                                              "node": {
+                                                "Word": 1
+                                              }
+                                            },
+                                            {
+                                              "sort": {
+                                                "Value": "U32"
+                                              },
+                                              "node": {
+                                                "Op": [
+                                                  "binary:+",
+                                                  [
+                                                    {
+                                                      "sort": {
+                                                        "Value": "U32"
+                                                      },
+                                                      "node": {
+                                                        "Bound": 1
+                                                      }
+                                                    },
+                                                    {
+                                                      "sort": {
+                                                        "Value": "U32"
+                                                      },
+                                                      "node": {
+                                                        "Word": 1
+                                                      }
+                                                    }
+                                                  ]
+                                                ]
+                                              }
+                                            }
+                                          ]
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": {
+                                  "List": "U32"
+                                }
+                              },
+                              "node": {
+                                "Bound": 0
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        ]
+      }
+    },
+    "dependent": {
+      "sort": {
+        "Value": {
+          "List": "U32"
+        }
+      },
+      "node": {
+        "Op": [
+          "call:foldr",
+          [
+            {
+              "sort": {
+                "Value": {
+                  "List": "U32"
+                }
+              },
+              "node": {
+                "Free": "xs"
+              }
+            },
+            {
+              "sort": {
+                "Value": {
+                  "List": "U32"
+                }
+              },
+              "node": {
+                "Free": "suffix"
+              }
+            },
+            {
+              "sort": {
+                "Arrow": [
+                  {
+                    "Value": "U32"
+                  },
+                  {
+                    "Arrow": [
+                      {
+                        "Value": {
+                          "List": "U32"
+                        }
+                      },
+                      {
+                        "Value": {
+                          "List": "U32"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "node": {
+                "Lambda": {
+                  "sort": {
+                    "Arrow": [
+                      {
+                        "Value": {
+                          "List": "U32"
+                        }
+                      },
+                      {
+                        "Value": {
+                          "List": "U32"
+                        }
+                      }
+                    ]
+                  },
+                  "node": {
+                    "Lambda": {
+                      "sort": {
+                        "Value": {
+                          "List": "U32"
+                        }
+                      },
+                      "node": {
+                        "Op": [
+                          "method:concat",
+                          [
+                            {
+                              "sort": {
+                                "Value": {
+                                  "List": "U32"
+                                }
+                              },
+                              "node": {
+                                "Bound": 0
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": {
+                                  "List": "U32"
+                                }
+                              },
+                              "node": {
+                                "Op": [
+                                  "method:freeze",
+                                  [
+                                    {
+                                      "sort": {
+                                        "Value": {
+                                          "Buffer": "U32"
+                                        }
+                                      },
+                                      "node": {
+                                        "Op": [
+                                          "call:buffer_fill",
+                                          [
+                                            {
+                                              "sort": {
+                                                "Value": "U32"
+                                              },
+                                              "node": {
+                                                "Word": 1
+                                              }
+                                            },
+                                            {
+                                              "sort": {
+                                                "Value": "U32"
+                                              },
+                                              "node": {
+                                                "Op": [
+                                                  "binary:+",
+                                                  [
+                                                    {
+                                                      "sort": {
+                                                        "Value": "U32"
+                                                      },
+                                                      "node": {
+                                                        "Bound": 1
+                                                      }
+                                                    },
+                                                    {
+                                                      "sort": {
+                                                        "Value": "U32"
+                                                      },
+                                                      "node": {
+                                                        "Op": [
+                                                          "call:length",
+                                                          [
+                                                            {
+                                                              "sort": {
+                                                                "Value": {
+                                                                  "List": "U32"
+                                                                }
+                                                              },
+                                                              "node": {
+                                                                "Bound": 0
+                                                              }
+                                                            }
+                                                          ]
+                                                        ]
+                                                      }
+                                                    }
+                                                  ]
+                                                ]
+                                              }
+                                            }
+                                          ]
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        ]
+      }
+    },
+    "floats": {
+      "sort": {
+        "Value": {
+          "List": "F32"
+        }
+      },
+      "node": {
+        "Op": [
+          "call:foldr",
+          [
+            {
+              "sort": {
+                "Value": {
+                  "List": "F32"
+                }
+              },
+              "node": {
+                "Free": "xs"
+              }
+            },
+            {
+              "sort": {
+                "Value": {
+                  "List": "F32"
+                }
+              },
+              "node": {
+                "Free": "suffix"
+              }
+            },
+            {
+              "sort": {
+                "Arrow": [
+                  {
+                    "Value": "F32"
+                  },
+                  {
+                    "Arrow": [
+                      {
+                        "Value": {
+                          "List": "F32"
+                        }
+                      },
+                      {
+                        "Value": {
+                          "List": "F32"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "node": {
+                "Lambda": {
+                  "sort": {
+                    "Arrow": [
+                      {
+                        "Value": {
+                          "List": "F32"
+                        }
+                      },
+                      {
+                        "Value": {
+                          "List": "F32"
+                        }
+                      }
+                    ]
+                  },
+                  "node": {
+                    "Lambda": {
+                      "sort": {
+                        "Value": {
+                          "List": "F32"
+                        }
+                      },
+                      "node": {
+                        "Op": [
+                          "method:concat",
+                          [
+                            {
+                              "sort": {
+                                "Value": {
+                                  "List": "F32"
+                                }
+                              },
+                              "node": {
+                                "Bound": 0
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": {
+                                  "List": "F32"
+                                }
+                              },
+                              "node": {
+                                "Op": [
+                                  "method:freeze",
+                                  [
+                                    {
+                                      "sort": {
+                                        "Value": {
+                                          "Buffer": "F32"
+                                        }
+                                      },
+                                      "node": {
+                                        "Op": [
+                                          "call:buffer_fill",
+                                          [
+                                            {
+                                              "sort": {
+                                                "Value": "U32"
+                                              },
+                                              "node": {
+                                                "Word": 1
+                                              }
+                                            },
+                                            {
+                                              "sort": {
+                                                "Value": "F32"
+                                              },
+                                              "node": {
+                                                "Bound": 1
+                                              }
+                                            }
+                                          ]
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        ]
+      }
+    },
+    "gpu_map": {
+      "sort": {
+        "Value": {
+          "List": "U32"
+        }
+      },
+      "node": {
+        "Op": [
+          "method:map",
+          [
+            {
+              "sort": {
+                "Value": {
+                  "List": "U32"
+                }
+              },
+              "node": {
+                "Free": "xs"
+              }
+            },
+            {
+              "sort": {
+                "Arrow": [
+                  {
+                    "Value": "U32"
+                  },
+                  {
+                    "Value": "U32"
+                  }
+                ]
+              },
+              "node": {
+                "Lambda": {
+                  "sort": {
+                    "Value": "U32"
+                  },
+                  "node": {
+                    "Op": [
+                      "binary:+",
+                      [
+                        {
+                          "sort": {
+                            "Value": "U32"
+                          },
+                          "node": {
+                            "Bound": 0
+                          }
+                        },
+                        {
+                          "sort": {
+                            "Value": "U32"
+                          },
+                          "node": {
+                            "Word": 1
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        ]
+      }
+    },
+    "records": {
+      "sort": {
+        "Value": {
+          "List": {
+            "Named": "Item"
+          }
+        }
+      },
+      "node": {
+        "Op": [
+          "call:foldr",
+          [
+            {
+              "sort": {
+                "Value": {
+                  "List": {
+                    "Named": "Item"
+                  }
+                }
+              },
+              "node": {
+                "Free": "xs"
+              }
+            },
+            {
+              "sort": {
+                "Value": {
+                  "List": {
+                    "Named": "Item"
+                  }
+                }
+              },
+              "node": {
+                "Free": "suffix"
+              }
+            },
+            {
+              "sort": {
+                "Arrow": [
+                  {
+                    "Value": {
+                      "Named": "Item"
+                    }
+                  },
+                  {
+                    "Arrow": [
+                      {
+                        "Value": {
+                          "List": {
+                            "Named": "Item"
+                          }
+                        }
+                      },
+                      {
+                        "Value": {
+                          "List": {
+                            "Named": "Item"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "node": {
+                "Lambda": {
+                  "sort": {
+                    "Arrow": [
+                      {
+                        "Value": {
+                          "List": {
+                            "Named": "Item"
+                          }
+                        }
+                      },
+                      {
+                        "Value": {
+                          "List": {
+                            "Named": "Item"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "node": {
+                    "Lambda": {
+                      "sort": {
+                        "Value": {
+                          "List": {
+                            "Named": "Item"
+                          }
+                        }
+                      },
+                      "node": {
+                        "Op": [
+                          "method:concat",
+                          [
+                            {
+                              "sort": {
+                                "Value": {
+                                  "List": {
+                                    "Named": "Item"
+                                  }
+                                }
+                              },
+                              "node": {
+                                "Bound": 0
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": {
+                                  "List": {
+                                    "Named": "Item"
+                                  }
+                                }
+                              },
+                              "node": {
+                                "Op": [
+                                  "method:freeze",
+                                  [
+                                    {
+                                      "sort": {
+                                        "Value": {
+                                          "Buffer": {
+                                            "Named": "Item"
+                                          }
+                                        }
+                                      },
+                                      "node": {
+                                        "Op": [
+                                          "call:buffer_fill",
+                                          [
+                                            {
+                                              "sort": {
+                                                "Value": "U32"
+                                              },
+                                              "node": {
+                                                "Word": 1
+                                              }
+                                            },
+                                            {
+                                              "sort": {
+                                                "Value": {
+                                                  "Named": "Item"
+                                                }
+                                              },
+                                              "node": {
+                                                "Bound": 1
+                                              }
+                                            }
+                                          ]
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "unavailable": []
+}

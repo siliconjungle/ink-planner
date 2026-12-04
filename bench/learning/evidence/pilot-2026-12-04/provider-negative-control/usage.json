@@ -1,0 +1,1 @@
+[{"call": 0, "status": "failed", "input_tokens": 15248, "output_tokens": 71, "dollar_cost": null, "pricing": "ChatGPT account usage; no invoice rate available", "cached_input_tokens": 0, "error": "LLM observed token budget exceeded", "elapsed_ns": 5454343625}]

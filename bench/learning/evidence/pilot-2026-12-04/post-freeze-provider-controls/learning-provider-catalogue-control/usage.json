@@ -1,0 +1,1 @@
+[{"call": 0, "status": "returned", "input_tokens": 9568, "output_tokens": 152, "model": "codex-auto-review", "inference_started": true, "dollar_cost": null, "pricing": "ChatGPT account usage; no invoice rate available", "cached_input_tokens": 0, "response_bytes": 372, "elapsed_ns": 5819917000}]

@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"candidate_json": {"type": "string"}}, "required": ["candidate_json"], "additionalProperties": false}

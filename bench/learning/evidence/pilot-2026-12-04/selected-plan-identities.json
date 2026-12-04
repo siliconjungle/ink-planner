@@ -1,0 +1,14 @@
+{
+  "bulk-builders": {
+    "validation-bulk-builders-ranker-quick-bounded-semantic-0": "5d1c3f24794a4e4fb57090861f14740aa6b4555551c8124f0c0ad061a148f72a",
+    "validation-bulk-builders-retrieval-quick-bounded-semantic-0": "5d1c3f24794a4e4fb57090861f14740aa6b4555551c8124f0c0ad061a148f72a",
+    "validation-bulk-builders-deterministic-quick-bounded-semantic-0": "5d1c3f24794a4e4fb57090861f14740aa6b4555551c8124f0c0ad061a148f72a",
+    "validation-bulk-builders-llm-quick-bounded-semantic-0": "5d1c3f24794a4e4fb57090861f14740aa6b4555551c8124f0c0ad061a148f72a"
+  },
+  "guarded-words": {
+    "validation-guarded-words-llm-quick-bounded-semantic-0": "0495447b6aa02a778cd47081f720fcdf174f4d3716f9bf8ca06856ac77d9bd03",
+    "validation-guarded-words-retrieval-quick-bounded-semantic-0": "0495447b6aa02a778cd47081f720fcdf174f4d3716f9bf8ca06856ac77d9bd03",
+    "validation-guarded-words-deterministic-quick-bounded-semantic-0": "0495447b6aa02a778cd47081f720fcdf174f4d3716f9bf8ca06856ac77d9bd03",
+    "validation-guarded-words-ranker-quick-bounded-semantic-0": "0495447b6aa02a778cd47081f720fcdf174f4d3716f9bf8ca06856ac77d9bd03"
+  }
+}

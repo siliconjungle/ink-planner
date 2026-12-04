@@ -1,0 +1,24 @@
+{
+  "definition_context": {
+    "definitions": {},
+    "enums": {},
+    "records": {
+      "Item": [
+        [
+          "key",
+          "U32"
+        ],
+        [
+          "value",
+          "F32"
+        ]
+      ]
+    },
+    "schema": 1
+  },
+  "pure": [],
+  "schema": 1,
+  "semantics": "ink-contracts-v1",
+  "source_sha256": "3b49afb929368df8402d3383d1e374cadc3b32c16b86f357bb2e7b70fa896dd8",
+  "state": null
+}

@@ -123,8 +123,17 @@ login. Include both packages on `PYTHONPATH`. Prepare a reusable base discovery
 index once, measure its setup separately, and report the common amortized cost.
 Do not recreate a whole knowledge store for every configuration.
 
+Before allocating a study, run the provider smoke control with the **same** model
+identifier you will freeze. Local Codex configuration can contain a model that the
+CLI account cannot access. The command must return a checked result; rejected
+access, malformed replies or rejected laws are failures. The bounded control may
+repair one malformed response. It is not effectiveness evidence.
+
 ```sh
 export PYTHONPATH=planner:knowledge
+python3 planner/bench/learning/check_provider.py \
+  --compiler target/release/ink --model YOUR_PINNED_MODEL \
+  --output build/provider-preflight
 python3 -m ink_planner.learning_benchmark prepare \
   --manifest planner/bench/learning/pilot.json --compiler target/release/ink \
   --knowledge-root knowledge --output build/learning-run \
@@ -164,3 +173,11 @@ compiler temporaries and generated JavaScript. Rebuild those from the pinned
 compiler/source inputs. Keep the evaluation ledger across experiments; it is not
 a disposable per-run index. Publish source and compact receipts before retiring
 task-owned build outputs under `storage-retention.json`.
+
+## Published pilot
+
+The [2026-12-04 pilot](../bench/learning/evidence/pilot-2026-12-04/README.md)
+established no improvement: retrieval was inactive in selected plans, the ranker
+showed no reliable planning gain, and the pinned LLM model was unavailable during
+validation. All outcomes remain recorded. Final data stays sealed and LLM
+fine-tuning remains disabled.

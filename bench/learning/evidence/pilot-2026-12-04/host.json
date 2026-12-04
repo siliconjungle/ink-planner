@@ -1,0 +1,13 @@
+{
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "architecture": "arm64",
+  "meter_cc": [
+    "Apple clang version 14.0.0 (clang-1400.0.29.202)",
+    "Target: arm64-apple-darwin25.5.0",
+    "Thread model: posix",
+    "InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin"
+  ],
+  "machdep.cpu.brand_string": "Apple M2",
+  "hw.ncpu": "8",
+  "hw.memsize": "8589934592"
+}

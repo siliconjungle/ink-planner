@@ -1,0 +1,13 @@
+{
+  "definition_context": {
+    "definitions": {},
+    "enums": {},
+    "records": {},
+    "schema": 1
+  },
+  "pure": [],
+  "schema": 1,
+  "semantics": "ink-contracts-v1",
+  "source_sha256": "8f03e36fea8220ba804a7d12002a6da1587975219d140e6b5cd0801408087c3c",
+  "state": null
+}

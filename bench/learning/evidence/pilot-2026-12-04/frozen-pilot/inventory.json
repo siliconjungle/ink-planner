@@ -1,0 +1,1216 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "environment.json",
+      "original_bytes": 1646,
+      "sha256": "9ee8205f10c24eea21c657d3296ede052053f2a7f7cd14352dcd23a65d633114"
+    },
+    {
+      "path": "manifest.json",
+      "original_bytes": 5952,
+      "sha256": "95ed1a164d572bce6f51a4e76f2ff4be9a67407194dfddae8839bc1faddb6cce"
+    },
+    {
+      "path": "base-snapshot.json",
+      "original_bytes": 127,
+      "sha256": "d2e0f5e3b35e5edb8cf5bb2e7e5e88764dfd455932fa03f20a225cb25fb7ba53"
+    },
+    {
+      "path": "base-names.json.gz",
+      "original_bytes": 1046855,
+      "sha256": "be716c1e3324b5577c580c2190ad6b2e00c9ca5f0c3ed55316705944ecaaec2b"
+    },
+    {
+      "path": "model.json",
+      "original_bytes": 324,
+      "sha256": "4ffc89d1891e045501d2d5e589e09a1d3b053abd5723d35a7485895dbed82fd1"
+    },
+    {
+      "path": "retrieval.json",
+      "original_bytes": 15930,
+      "sha256": "eb3b5e1c1436db466f624b366fa14841a54bae62dfe19fc8165b4a605fe650f5"
+    },
+    {
+      "path": "training-cost.json",
+      "original_bytes": 172,
+      "sha256": "4c27cf70c9af04649543d7d25b5687fa17b65a5c7f7fc92bf99a578ea7d1340e"
+    },
+    {
+      "path": "training-results.json",
+      "original_bytes": 3134,
+      "sha256": "f2f5d3345cb49d1e53bcdebb3849f732954db45f04f5316f99550e439c4f9a27"
+    },
+    {
+      "path": "training-trajectories.json",
+      "original_bytes": 26610,
+      "sha256": "24c79dba411177353e67aee6b18397e29ec1390df9ba0dbbcf8063bf5ad55c70"
+    },
+    {
+      "path": "baseline.json",
+      "original_bytes": 512,
+      "sha256": "9ade41fd5f8678cb46a020eba1e19ca35bcc8a798607c9dac75dc139a8a11897"
+    },
+    {
+      "path": "baseline-calibration.json",
+      "original_bytes": 14568,
+      "sha256": "015549676b306a80654cd4c80fd1dd99b450fc6c45a6928a4b92d24d80fd1ca2"
+    },
+    {
+      "path": "frozen.json",
+      "original_bytes": 1621,
+      "sha256": "061d36ac8de00b5e99f44fb74827d33fbd7f4a2e7837f7f63595d29471dd4221"
+    },
+    {
+      "path": "validation-rows.json",
+      "original_bytes": 14568,
+      "sha256": "50d6ba1b78c5e9b18aa250942c327b8b0286c4fcd46822db41bc056ceec72c84"
+    },
+    {
+      "path": "validation-report.json",
+      "original_bytes": 16807,
+      "sha256": "aafe5a849ec141778a58345d6a5cb0c66a4f599babab5c3e99f9d247af6576a4"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-balanced-0/request.json",
+      "original_bytes": 1554,
+      "sha256": "c580827d0ffdcf723909ef1bf1a4a72e2c1ed54fef5a07141a2d216e85fcf368"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-balanced-0/result.json",
+      "original_bytes": 1428,
+      "sha256": "2ee11d157c68e08d425ba5b00e6263fe99b8b8811c499f9b4087a6256d157a54"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-balanced-0/worker.json",
+      "original_bytes": 223,
+      "sha256": "289df8f0252c877f047272847a35e51d396002b7911b55cf64e736a863162048"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-balanced-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "a5946c19d877cf099120c4b9eb6ba7af96a2b0e168405ff634a53775f31043ad"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-balanced-0/best-checked-plan.json",
+      "original_bytes": 146,
+      "sha256": "a5946c19d877cf099120c4b9eb6ba7af96a2b0e168405ff634a53775f31043ad"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-balanced-0/trace.json",
+      "original_bytes": 18704,
+      "sha256": "80f8779f713dd13c4b8f12f3625325027a5ea432a40417e91a9e34298b931b1f"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-balanced-0/attempts.jsonl",
+      "original_bytes": 13126,
+      "sha256": "95a8573d2adb22f3380868cb42f2759770a43b167eec9b561d6551890567ec98"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-balanced-0/runtime.json",
+      "original_bytes": 3142,
+      "sha256": "114179c09e42a9eb0bfc1a7169cd721d67b2187553f215f4f3c86753d48a63c9"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-balanced-0/runtime-request.json",
+      "original_bytes": 817,
+      "sha256": "43db7bdc9516423fdde8a84531a3e1f8528cbaa298793ba9456696ebe1904b2e"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-balanced-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-balanced-0/planner.stdout.gz",
+      "original_bytes": 85130,
+      "sha256": "5eadc1a7482b66d5eddd656e786ca3a6636e68e6fd8827cff7e38e6a75f65d5e"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-0/request.json",
+      "original_bytes": 1545,
+      "sha256": "4fc27b5676ce6906c7a062e51aa79e4de64e949a3bbcc09c6ce2f4b20c6ef0bc"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-0/result.json",
+      "original_bytes": 1424,
+      "sha256": "5d9f850482e7a7352040175f7c03c159c131c7cc4a32dcf10f1e9f0d3d030470"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-0/worker.json",
+      "original_bytes": 223,
+      "sha256": "50f019ed2d699f3e1781ae6cf3033ec9d4ad87170f24ea3523acc0a8cbb619ad"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "a5946c19d877cf099120c4b9eb6ba7af96a2b0e168405ff634a53775f31043ad"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-0/best-checked-plan.json",
+      "original_bytes": 146,
+      "sha256": "a5946c19d877cf099120c4b9eb6ba7af96a2b0e168405ff634a53775f31043ad"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-0/trace.json",
+      "original_bytes": 5332,
+      "sha256": "1b26e643884d0282de5c9716bde50b4db65d8cf7e9d7a8876e4b8ab041ee10b1"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-0/attempts.jsonl",
+      "original_bytes": 3690,
+      "sha256": "4d176918cec4c847eb7439fa98bc668c8a0e40b23e7660003f0866793cabb9df"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-0/runtime.json",
+      "original_bytes": 3146,
+      "sha256": "28fd17576411f89fa693b1a69b42dd373b0080b9600156d4d67bf789f7e35e0c"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-0/runtime-request.json",
+      "original_bytes": 811,
+      "sha256": "b8eaec9944e231064f9f181ba36025327b53ace4be30007f6d6d3811a2042c12"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-0/planner.stdout.gz",
+      "original_bytes": 85143,
+      "sha256": "390c1cea75094c2f87a94b4f32b5b121a4509b2d2d3822113776c29edc990c81"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-bounded-semantic-0/request.json",
+      "original_bytes": 1600,
+      "sha256": "5a5c8bc2bedd278457540fd32616e96e1e9c089e235d54147e88307928ade528"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-bounded-semantic-0/result.json",
+      "original_bytes": 1570,
+      "sha256": "a170524e09a5cf0b844185c71672e8897241053eaf153f496884f6f5b37bc138"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-bounded-semantic-0/worker.json",
+      "original_bytes": 223,
+      "sha256": "41f75329ffc9b89b7cf19ecaa22ad54a5468ba1a715fe9bff8712c8bd3d902c2"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-bounded-semantic-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "a5946c19d877cf099120c4b9eb6ba7af96a2b0e168405ff634a53775f31043ad"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-bounded-semantic-0/best-checked-plan.json",
+      "original_bytes": 146,
+      "sha256": "a5946c19d877cf099120c4b9eb6ba7af96a2b0e168405ff634a53775f31043ad"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-bounded-semantic-0/trace.json",
+      "original_bytes": 60307,
+      "sha256": "17190b51a65a0e2bf9982b8b34c975984eb294ae2e8e06a64d4983f301d9d511"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-bounded-semantic-0/attempts.jsonl",
+      "original_bytes": 44397,
+      "sha256": "7acca8e54ef64148585c4f16b2c142216b5cf37eeb9b66d8c892176ab2eeb08c"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-bounded-semantic-0/runtime.json",
+      "original_bytes": 3155,
+      "sha256": "263492e93b26dbbe026389d90d889bff81571bd4364898c89dc3cb09f82f3e19"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-bounded-semantic-0/runtime-request.json",
+      "original_bytes": 845,
+      "sha256": "71abf3d531b0261c08832d422685dfa6cf2746603d2e9ea2e6b80bb30eb4050d"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-bounded-semantic-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-quick-bounded-semantic-0/planner.stdout.gz",
+      "original_bytes": 88053,
+      "sha256": "796101861d6c80c4d4d53ed16b6fd497337ccbcfa5ca2aba8c049e59379890b0"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-0/request.json",
+      "original_bytes": 1554,
+      "sha256": "8eafd8d6db6eae8a915c35374bdf494b5b4395870581897a924a03a130808607"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-0/result.json",
+      "original_bytes": 1428,
+      "sha256": "ec53152a3fdad230488ac1c653b7727c28322c9e6a6fc41d2f146ecc521e6860"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-0/worker.json",
+      "original_bytes": 223,
+      "sha256": "505981b33c3b4feb0560071fb57a4e6224fc51842b55528052b04d4693b05692"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "a5946c19d877cf099120c4b9eb6ba7af96a2b0e168405ff634a53775f31043ad"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-0/best-checked-plan.json",
+      "original_bytes": 146,
+      "sha256": "a5946c19d877cf099120c4b9eb6ba7af96a2b0e168405ff634a53775f31043ad"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-0/trace.json",
+      "original_bytes": 13107,
+      "sha256": "e51d4e455ea88cfd43c3997cf1bcbdd1b620043100634a5bb00a4010a2820fa6"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-0/attempts.jsonl",
+      "original_bytes": 9169,
+      "sha256": "3bda4f967957971e29d5b9bd59970c18ee0117d654df0c781c598a5a74ae4726"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-0/runtime.json",
+      "original_bytes": 3157,
+      "sha256": "f89129592db6f73829e43b31049f6825b37494b78978b4ff3854f7968b73f3ca"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-0/runtime-request.json",
+      "original_bytes": 817,
+      "sha256": "03815e3ff0a8e71ce9ca04873a669e920aba3ae37195953a1f412aa00972600f"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-0/planner.stdout.gz",
+      "original_bytes": 85014,
+      "sha256": "2d8bf57daeb97934474b200ff4c110d8ba4edf84c50c3bd4c5691dc27285675b"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-parent-exhaustive-0/request.json",
+      "original_bytes": 1610,
+      "sha256": "bb0f3e0cca80f45859ccecd9f28852e3351b7886e2241290fc898c0145922462"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-parent-exhaustive-0/result.json",
+      "original_bytes": 1448,
+      "sha256": "af429a30a4e93e42cb0aab30ca7ded318ac4e2ae6c34d7719c1b1cd58ad0942d"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-parent-exhaustive-0/worker.json",
+      "original_bytes": 223,
+      "sha256": "38c36c11d1d9603853c6cfe536121c5ce46dcd3658a840c321f20d818e40ed3e"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-parent-exhaustive-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "a5946c19d877cf099120c4b9eb6ba7af96a2b0e168405ff634a53775f31043ad"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-parent-exhaustive-0/best-checked-plan.json",
+      "original_bytes": 146,
+      "sha256": "a5946c19d877cf099120c4b9eb6ba7af96a2b0e168405ff634a53775f31043ad"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-parent-exhaustive-0/trace.json.gz",
+      "original_bytes": 162399,
+      "sha256": "80f1e15928780a3d4e84da52d231ce2bc9c5fa132b095b9b09174dc3dbcd6ea4"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-parent-exhaustive-0/attempts.jsonl.gz",
+      "original_bytes": 114673,
+      "sha256": "7fbbaede6c041ec3c30abf8673c34f49dca56fe6737565fe906bb865cf2f2e76"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-parent-exhaustive-0/runtime.json",
+      "original_bytes": 3159,
+      "sha256": "0e55a3b05cae6b8d086dd65d08903364adcbf305a7742ce4d59a4b3e41ec9941"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-parent-exhaustive-0/runtime-request.json",
+      "original_bytes": 853,
+      "sha256": "362d18351ea7ce91a7aed1a5849f5b30011e0225714abf38c4119bff8d4eff76"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-parent-exhaustive-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/development-boolean-decision-deterministic-thorough-parent-exhaustive-0/planner.stdout.gz",
+      "original_bytes": 85130,
+      "sha256": "585d21b446d16867fb5dc405388272c2a7c27a3e3ecadfbb046a903252075a0b"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-balanced-0/request.json",
+      "original_bytes": 1554,
+      "sha256": "518d6b41d5f886c913442b963f43a70752652ca0f6dadb1270f0fdba7c3d7cb7"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-balanced-0/result.json",
+      "original_bytes": 1422,
+      "sha256": "4d51251c86cf62e6be5bda2ef6c01165ce548d2fafd0a1f28de536ac07bf7d5d"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-balanced-0/worker.json",
+      "original_bytes": 223,
+      "sha256": "b39f492a6a7b69005f5265222c39707bf032a57e87745a68e5cc00186e08da3d"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-balanced-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "c94e56d969cc59e43ff931d7bea61e8cb8b6f61aaf3bffc610ec67488e2290a6"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-balanced-0/best-checked-plan.json",
+      "original_bytes": 146,
+      "sha256": "c94e56d969cc59e43ff931d7bea61e8cb8b6f61aaf3bffc610ec67488e2290a6"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-balanced-0/trace.json",
+      "original_bytes": 16990,
+      "sha256": "16e9cbe41300203876241980e0131fa5088c7da50a99cb52ce77bf82ace2755a"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-balanced-0/attempts.jsonl",
+      "original_bytes": 12232,
+      "sha256": "a022913d3e5fbbd8bec823c8d39041207f5b78ac5ad72e80335df923f57d69d3"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-balanced-0/runtime.json",
+      "original_bytes": 2820,
+      "sha256": "ca7d542289300be088497af51f669732a6724ea9c3d387763d79452b7750dc3c"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-balanced-0/runtime-request.json",
+      "original_bytes": 4677,
+      "sha256": "c7804577fd5bba884bf9ffcf42bd8d302bd409b0a43bd22299c749b5cda56764"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-balanced-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-balanced-0/planner.stdout.gz",
+      "original_bytes": 182114,
+      "sha256": "28fff4a226df2e880ab0406292cc793f6552f034d97bd233906d808698de2f8b"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-0/request.json",
+      "original_bytes": 1545,
+      "sha256": "4fde01dd5f443a97ee6a44fdc54301f22a65b8ad552eb8c80b22c374546bdf24"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-0/result.json",
+      "original_bytes": 1418,
+      "sha256": "be5fa764e4d08fe4875aa0492e93bcf97a8583eaf95c1ac9c393995278c87f12"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-0/worker.json",
+      "original_bytes": 223,
+      "sha256": "9f77c1f083b8a9927d84ddaf97b429563b2adef300d10e1ca8c130e2646fa6ef"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "c94e56d969cc59e43ff931d7bea61e8cb8b6f61aaf3bffc610ec67488e2290a6"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-0/best-checked-plan.json",
+      "original_bytes": 146,
+      "sha256": "c94e56d969cc59e43ff931d7bea61e8cb8b6f61aaf3bffc610ec67488e2290a6"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-0/trace.json",
+      "original_bytes": 5732,
+      "sha256": "78638060f3102831e8b5be16f3e1e61c579e0ce588aa521d78faa01fcb27ab48"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-0/attempts.jsonl",
+      "original_bytes": 4090,
+      "sha256": "caf5c6cc2c8554e9ae3f752e1aa49ce446767299c0f5d719220e5ba635d2bc9e"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-0/runtime.json",
+      "original_bytes": 2818,
+      "sha256": "8ee56c7f4c5906fa9aa6d565da143a3e48f69680fede80dfba8274334e3d5dc9"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-0/runtime-request.json",
+      "original_bytes": 4671,
+      "sha256": "7e6c7766cb1ebd75fe6a32dedd0c1a7adb8af3de609b5e81689ee502b65043ac"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-0/planner.stdout.gz",
+      "original_bytes": 182197,
+      "sha256": "9166ebbe19914d12e864c86808265b5d2a13e43a7bed29a43775f0de12d2b8b5"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-bounded-semantic-0/request.json",
+      "original_bytes": 1600,
+      "sha256": "c3c5016fbc291d0f2c6c91eb7267bf8f35c7d5901e9fca8afb52391602e8650c"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-bounded-semantic-0/result.json",
+      "original_bytes": 1564,
+      "sha256": "bd84a1a1a983a93c7c258df65cab7e25d7b8cfe57643a62fcc1cdf0a4211fbec"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-bounded-semantic-0/worker.json",
+      "original_bytes": 223,
+      "sha256": "27aba2568c7c719326f93b90446a1991a537fb988ac535ab00431da6a6844783"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-bounded-semantic-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "c94e56d969cc59e43ff931d7bea61e8cb8b6f61aaf3bffc610ec67488e2290a6"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-bounded-semantic-0/best-checked-plan.json",
+      "original_bytes": 146,
+      "sha256": "c94e56d969cc59e43ff931d7bea61e8cb8b6f61aaf3bffc610ec67488e2290a6"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-bounded-semantic-0/trace.json",
+      "original_bytes": 51925,
+      "sha256": "b45761aab4cb200e5f6778be951e3fa3c91e0ec17b0483050b7e0a39431c25ce"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-bounded-semantic-0/attempts.jsonl",
+      "original_bytes": 39787,
+      "sha256": "d1cdb59aa26b41b1f7289d52ba602fa41ecf206956ac6eb3fe448861b9f68974"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-bounded-semantic-0/runtime.json",
+      "original_bytes": 2809,
+      "sha256": "756625609df68ee21aa97c85ad38e641c6102d9d54a34e8638f0cf2700a05d2a"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-bounded-semantic-0/runtime-request.json",
+      "original_bytes": 4705,
+      "sha256": "ceb7c0cfccbf3f872ed02973a611e19239994eac25e2223535098535794d2f48"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-bounded-semantic-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-quick-bounded-semantic-0/planner.stdout.gz",
+      "original_bytes": 184850,
+      "sha256": "9938229bb17bb568ec62b93611a8430c00d568dd9089a45a493c78259e33425b"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-0/request.json",
+      "original_bytes": 1554,
+      "sha256": "751db7736e3a6b7c31f07ec9ff907144a0130fcef196ea5f59c60f29e58d169a"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-0/result.json",
+      "original_bytes": 1422,
+      "sha256": "f4006cff5d51b14d5270af8ceb5c35e550daf256cceafa975c84ceaee136e822"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-0/worker.json",
+      "original_bytes": 223,
+      "sha256": "9307adbc802bc29cf9c0e0acd94cce1a3308ab7e7e18ffb6e966c650c27747bd"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "c94e56d969cc59e43ff931d7bea61e8cb8b6f61aaf3bffc610ec67488e2290a6"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-0/best-checked-plan.json",
+      "original_bytes": 146,
+      "sha256": "c94e56d969cc59e43ff931d7bea61e8cb8b6f61aaf3bffc610ec67488e2290a6"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-0/trace.json",
+      "original_bytes": 12248,
+      "sha256": "b0b06b6033900e231be2d382730bdefc5fff41ff7a2429d2a28c0f0d9ff69af7"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-0/attempts.jsonl",
+      "original_bytes": 8802,
+      "sha256": "a332fe9bc59f1cdf8b99fcf2bdd2a682a93c3751129f55df8841d040bb16bbcd"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-0/runtime.json",
+      "original_bytes": 2821,
+      "sha256": "3ec48592d8b397dfd95f48b33185cdddf446c9b90f3318741ad06799bbf1fd55"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-0/runtime-request.json",
+      "original_bytes": 4677,
+      "sha256": "137f98da0481c78de67c49582e24becc08fa838490aa59985d3fce9ec9804067"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-0/planner.stdout.gz",
+      "original_bytes": 182115,
+      "sha256": "8a900bda6aeae14db167f40e9a8e4e4d4107add6c10a7d892004f4fe9efa660c"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-parent-exhaustive-0/request.json",
+      "original_bytes": 1610,
+      "sha256": "0689dc42a9c55dd71cb446974ed4701f365816392117db9f4d8f56049f8eff7d"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-parent-exhaustive-0/result.json",
+      "original_bytes": 1442,
+      "sha256": "49d9c6faeab3f65dedfc874601944ed69c3983b5d7bf543135c52bb59037643e"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-parent-exhaustive-0/worker.json",
+      "original_bytes": 223,
+      "sha256": "9b78ed935e88a3f96d21705ac7a005a20f3ed8e9f62392679e55b6603fa2dcb2"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-parent-exhaustive-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "c94e56d969cc59e43ff931d7bea61e8cb8b6f61aaf3bffc610ec67488e2290a6"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-parent-exhaustive-0/best-checked-plan.json",
+      "original_bytes": 146,
+      "sha256": "c94e56d969cc59e43ff931d7bea61e8cb8b6f61aaf3bffc610ec67488e2290a6"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-parent-exhaustive-0/trace.json.gz",
+      "original_bytes": 128957,
+      "sha256": "76b947ada8f1ef0016a9f4cb5222a437ceb09701c0bf3fca27d02c48ad3b51f4"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-parent-exhaustive-0/attempts.jsonl.gz",
+      "original_bytes": 93203,
+      "sha256": "0e3b667be26169932ed11790f5bdc458d697c10440d5bc23f6191cb683b0549a"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-parent-exhaustive-0/runtime.json",
+      "original_bytes": 2809,
+      "sha256": "2e612f531a07eeab7173076a515cd97d2d9f0c90a56ee3fbb811a070c88fdcb7"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-parent-exhaustive-0/runtime-request.json",
+      "original_bytes": 4713,
+      "sha256": "a80d6ace90b1b26967085078f79bc746982a60ba185f5e8ed7afed4ebdc937d3"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-parent-exhaustive-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/development-plain-projection-deterministic-thorough-parent-exhaustive-0/planner.stdout.gz",
+      "original_bytes": 182207,
+      "sha256": "1000fa26103414a852d183669d1dd5b88c86f8fd7cf00ffc2c3fd5d7c71c645d"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/request.json",
+      "original_bytes": 1576,
+      "sha256": "8e580a4bc094ad4adb10d0863bfefc7231a01a834d959468a3c6b34df1033a11"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/result.json",
+      "original_bytes": 1565,
+      "sha256": "99f29407b307fb8c2c76b027001c768845e77074eb00661550d4c4ecaf230176"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/worker.json",
+      "original_bytes": 223,
+      "sha256": "c8823a38392c9be48599a4c003c84d3adc555a77769a40379f0a9203f8e73290"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "328548959f57bbea4e38d3de0a1deb4e6c4925a4836f5bbfa4110e551a9c43eb"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/best-checked-plan.json",
+      "original_bytes": 12289,
+      "sha256": "5447f8a09161ec4fe0798dea54da82064e06cd31a0e9fc27df2416a67abb3a50"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/trace.json",
+      "original_bytes": 15815,
+      "sha256": "6007aa3f9991cfd6d44dbd035501086bc7e9d4abaa30b60b0be8a5600669dfd0"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/attempts.jsonl",
+      "original_bytes": 11810,
+      "sha256": "18d7824f9fcb2dc58fa9553426883ac8cda10887bab4b3e5c041034b0b29e5a0"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/runtime.json",
+      "original_bytes": 2885,
+      "sha256": "74d6fcb022460d7d2caa105122e1fc786e7439e922d72fde9b167da5e08da20b"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/runtime-request.json",
+      "original_bytes": 2542,
+      "sha256": "379b7b8ee65d6315724a7932c5a96c871fb3755e048d98be0fe388f8cd8fb093"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/planner.stdout.gz",
+      "original_bytes": 181172,
+      "sha256": "e84d68a26f631fb685c6feb8128faf3f9da7c86f1b38c6d442898e1b654261d4"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/request.json",
+      "original_bytes": 1585,
+      "sha256": "6c934768586bc6acbbcf7517c08a4b62f793276f3f6dbb8d46e0cb9be16938ef"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/result.json",
+      "original_bytes": 1567,
+      "sha256": "3a572f0e0265dfec8181054be33f4029b26a20f78cab1fa3c0e2ee6d45a4d212"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/worker.json",
+      "original_bytes": 223,
+      "sha256": "884913312e70e1fa5f8ce625a045eee282eeed2b17a64943970c16d4a674ad29"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "699e5db9f918a030d731c8267896ac0da524c165ad09a6785af8d906584eff56"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/best-checked-plan.json",
+      "original_bytes": 12728,
+      "sha256": "f48a1fb2aa052d9e8f48b9328f4038285234e8cb21d9edf8fe112f4ff888ea3f"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/trace.json",
+      "original_bytes": 10797,
+      "sha256": "a05f0e9d3df4dfd00b9756b382d6ccc90025960a46fdc49b28f6cb883805a153"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/attempts.jsonl",
+      "original_bytes": 7970,
+      "sha256": "af25f402b541d923b6c1ea118651613a71198666e766541eaac141d533446cdc"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/runtime.json",
+      "original_bytes": 2844,
+      "sha256": "c01935b3c504df1b8030f762ca83ab3017cedebb2009c6fdd35d57df67769bf6"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/runtime-request.json",
+      "original_bytes": 20212,
+      "sha256": "8e063dc20d3d02f3ee79e06f92743fac6bb7778b8240dcff623585a4b3974160"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/planner.stdout.gz",
+      "original_bytes": 181846,
+      "sha256": "ff8db11c301fb82d1a2e03f9ae53e0f213afaeec2cc438bb6b6c7f3a7eda3564"
+    },
+    {
+      "path": "trials/validation-bulk-builders-deterministic-quick-bounded-semantic-0/request.json",
+      "original_bytes": 1589,
+      "sha256": "0223c6640450697dc5ab64f37c56e35b4c1cc1a23be07d6b6ba0ed3d7dc75951"
+    },
+    {
+      "path": "trials/validation-bulk-builders-deterministic-quick-bounded-semantic-0/result.json",
+      "original_bytes": 1559,
+      "sha256": "06e156d1bb9236e9e43e45966489cf537bc65f68391f3db267f85610b0b891b9"
+    },
+    {
+      "path": "trials/validation-bulk-builders-deterministic-quick-bounded-semantic-0/worker.json",
+      "original_bytes": 223,
+      "sha256": "bde776d3d69d2c56c6f560b8ad135a464e07e80fcd71020d73c231586d7a6acd"
+    },
+    {
+      "path": "trials/validation-bulk-builders-deterministic-quick-bounded-semantic-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "5d1c3f24794a4e4fb57090861f14740aa6b4555551c8124f0c0ad061a148f72a"
+    },
+    {
+      "path": "trials/validation-bulk-builders-deterministic-quick-bounded-semantic-0/best-checked-plan.json",
+      "original_bytes": 6162,
+      "sha256": "20f94947d4efa79a4a30136b2c0ee96da1b556875201969d5bbe03dcedc1b81e"
+    },
+    {
+      "path": "trials/validation-bulk-builders-deterministic-quick-bounded-semantic-0/trace.json",
+      "original_bytes": 21820,
+      "sha256": "4ba7f01a3124e206bbb14dced4ea82708b66685383bb83bb6ad5b8d947b426d2"
+    },
+    {
+      "path": "trials/validation-bulk-builders-deterministic-quick-bounded-semantic-0/attempts.jsonl",
+      "original_bytes": 16379,
+      "sha256": "3a29d5a1acfd8f6c01f5b5c0b2b370b6155401cb5ff9b1fac3438f126258fdf9"
+    },
+    {
+      "path": "trials/validation-bulk-builders-deterministic-quick-bounded-semantic-0/runtime.json",
+      "original_bytes": 2909,
+      "sha256": "97f7b4b1a12e6cb96240057ae461c9dd3244b7db5df095c242585a25384eefa1"
+    },
+    {
+      "path": "trials/validation-bulk-builders-deterministic-quick-bounded-semantic-0/runtime-request.json",
+      "original_bytes": 1257,
+      "sha256": "dc74eb394ba52240114ec658650b7ee063428542f1aa3df20f7eaec34f7745c3"
+    },
+    {
+      "path": "trials/validation-bulk-builders-deterministic-quick-bounded-semantic-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/validation-bulk-builders-deterministic-quick-bounded-semantic-0/planner.stdout",
+      "original_bytes": 3897,
+      "sha256": "5bcef603baccea4134c1a780d3bb6437848235f26df9ac6aaeb9daae4c3aaf6b"
+    },
+    {
+      "path": "trials/validation-bulk-builders-llm-quick-bounded-semantic-0/request.json",
+      "original_bytes": 1569,
+      "sha256": "4c1b3997aee96dc327019f9ad5fe9a1ac33eae6c8919bdfefb5b25852d4344cc"
+    },
+    {
+      "path": "trials/validation-bulk-builders-llm-quick-bounded-semantic-0/result.json",
+      "original_bytes": 2584,
+      "sha256": "6f5cb76bc56ef7c04cd0e4bdd84047f0010b850a89922475dc490a6d50e22102"
+    },
+    {
+      "path": "trials/validation-bulk-builders-llm-quick-bounded-semantic-0/worker.json",
+      "original_bytes": 1485,
+      "sha256": "8be8fc04f8c3c096840e23747975f1be04ba4f28ef1bc73639040344a91d47f9"
+    },
+    {
+      "path": "trials/validation-bulk-builders-llm-quick-bounded-semantic-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "5d1c3f24794a4e4fb57090861f14740aa6b4555551c8124f0c0ad061a148f72a"
+    },
+    {
+      "path": "trials/validation-bulk-builders-llm-quick-bounded-semantic-0/best-checked-plan.json",
+      "original_bytes": 6162,
+      "sha256": "20f94947d4efa79a4a30136b2c0ee96da1b556875201969d5bbe03dcedc1b81e"
+    },
+    {
+      "path": "trials/validation-bulk-builders-llm-quick-bounded-semantic-0/trace.json",
+      "original_bytes": 10629,
+      "sha256": "27dee6ab23cc7b1348a71ca66d5a5dea4c3b12e3fbb575cceabb2041ebc8cbab"
+    },
+    {
+      "path": "trials/validation-bulk-builders-llm-quick-bounded-semantic-0/attempts.jsonl",
+      "original_bytes": 7748,
+      "sha256": "d880b0268a4696418eeac833f60e58d70f3527ed7d552312fc5cbe514ebcf455"
+    },
+    {
+      "path": "trials/validation-bulk-builders-llm-quick-bounded-semantic-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/validation-bulk-builders-llm-quick-bounded-semantic-0/planner.stdout",
+      "original_bytes": 3178,
+      "sha256": "0a138f95e9b3fce793f27ce4281dac9ee3a6dce310bb7627e73360adc97bc4bb"
+    },
+    {
+      "path": "trials/validation-bulk-builders-llm-quick-bounded-semantic-0/llm/source.core.json",
+      "original_bytes": 2471,
+      "sha256": "3a23534ed772c60e27b1b6cec0785669c98102caf773f6abf9ade8c0818a4375"
+    },
+    {
+      "path": "trials/validation-bulk-builders-llm-quick-bounded-semantic-0/llm/subject.json",
+      "original_bytes": 30133,
+      "sha256": "189ebedb5a8b9256eba0d4d24d9a227804088a803f8c6e1223550b0401fd3427"
+    },
+    {
+      "path": "trials/validation-bulk-builders-llm-quick-bounded-semantic-0/llm/obligations.json",
+      "original_bytes": 414,
+      "sha256": "6098eced40a4ecf940e4b7b5eccbd2eaae9b6ac8872f3d8e5926ebc288b14dd6"
+    },
+    {
+      "path": "trials/validation-bulk-builders-llm-quick-bounded-semantic-0/llm/attempts.json",
+      "original_bytes": 1072,
+      "sha256": "112eac5957b52a4531d2e7f75600c795d3dfbda47f0f31cd448dea42093e98d1"
+    },
+    {
+      "path": "trials/validation-bulk-builders-llm-quick-bounded-semantic-0/llm/usage.json",
+      "original_bytes": 1282,
+      "sha256": "8eb0c0b711cfa32cb5a371cf6c410bf31ed92341ba77af120374adc17cb2fc99"
+    },
+    {
+      "path": "trials/validation-bulk-builders-llm-quick-bounded-semantic-0/llm/reply-schema.json",
+      "original_bytes": 135,
+      "sha256": "ab00eb258db37e04586d929a2063a51462403844bf7d818745d3a6b444cf0859"
+    },
+    {
+      "path": "trials/validation-bulk-builders-ranker-quick-bounded-semantic-0/request.json",
+      "original_bytes": 1575,
+      "sha256": "016ede7fd1769bd30bc7264b9130485d19bf07373cbcf5c4ff33460515fcb8d3"
+    },
+    {
+      "path": "trials/validation-bulk-builders-ranker-quick-bounded-semantic-0/result.json",
+      "original_bytes": 1520,
+      "sha256": "1255f1e8ffedb1f85264ff8827c5bd499f5e76927331fb4b3af3e98dd38f2712"
+    },
+    {
+      "path": "trials/validation-bulk-builders-ranker-quick-bounded-semantic-0/worker.json",
+      "original_bytes": 224,
+      "sha256": "2939d0d4c9bc995c00809caed9ecf9f58f1390aa26aa316354b609d7cf333cc0"
+    },
+    {
+      "path": "trials/validation-bulk-builders-ranker-quick-bounded-semantic-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "5d1c3f24794a4e4fb57090861f14740aa6b4555551c8124f0c0ad061a148f72a"
+    },
+    {
+      "path": "trials/validation-bulk-builders-ranker-quick-bounded-semantic-0/best-checked-plan.json",
+      "original_bytes": 6162,
+      "sha256": "20f94947d4efa79a4a30136b2c0ee96da1b556875201969d5bbe03dcedc1b81e"
+    },
+    {
+      "path": "trials/validation-bulk-builders-ranker-quick-bounded-semantic-0/trace.json",
+      "original_bytes": 16228,
+      "sha256": "8393b774a827e073ed0781ea2d7c6eee910d9ecbd08b6fa9d70038ff370c044f"
+    },
+    {
+      "path": "trials/validation-bulk-builders-ranker-quick-bounded-semantic-0/attempts.jsonl",
+      "original_bytes": 12067,
+      "sha256": "b30a7bd0c368c763d4477428c0d82cb0bb9c3e671285d85594b99c856105a89a"
+    },
+    {
+      "path": "trials/validation-bulk-builders-ranker-quick-bounded-semantic-0/runtime.json",
+      "original_bytes": 2898,
+      "sha256": "5ae57a1c58430138f4dadab7973059479f176f02250c5a312caaf11599d620d6"
+    },
+    {
+      "path": "trials/validation-bulk-builders-ranker-quick-bounded-semantic-0/runtime-request.json",
+      "original_bytes": 1243,
+      "sha256": "4208ebab3c75421872b7376a1aaab769a55ec38081342fda50ca046932d3230b"
+    },
+    {
+      "path": "trials/validation-bulk-builders-ranker-quick-bounded-semantic-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/validation-bulk-builders-ranker-quick-bounded-semantic-0/planner.stdout",
+      "original_bytes": 3483,
+      "sha256": "8c8565214f51fd7e908c7112694fec714293820a7f4b59ff342b55776ab8aebc"
+    },
+    {
+      "path": "trials/validation-bulk-builders-retrieval-quick-bounded-semantic-0/request.json",
+      "original_bytes": 1581,
+      "sha256": "4132535e157f8c94b2c0257c06ed2fb3823cf3eea4b21c39ab229a24ad2e86c7"
+    },
+    {
+      "path": "trials/validation-bulk-builders-retrieval-quick-bounded-semantic-0/result.json",
+      "original_bytes": 1557,
+      "sha256": "014fe9a858dbe3a8d9c8dac02d700ccc982a252f8984eec05e41154dd136394c"
+    },
+    {
+      "path": "trials/validation-bulk-builders-retrieval-quick-bounded-semantic-0/worker.json",
+      "original_bytes": 224,
+      "sha256": "5013b5fff110d6cfafe991d6e825c8ef3ee6e988f476eaedb14674ea5f5fc582"
+    },
+    {
+      "path": "trials/validation-bulk-builders-retrieval-quick-bounded-semantic-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "5d1c3f24794a4e4fb57090861f14740aa6b4555551c8124f0c0ad061a148f72a"
+    },
+    {
+      "path": "trials/validation-bulk-builders-retrieval-quick-bounded-semantic-0/best-checked-plan.json",
+      "original_bytes": 6162,
+      "sha256": "20f94947d4efa79a4a30136b2c0ee96da1b556875201969d5bbe03dcedc1b81e"
+    },
+    {
+      "path": "trials/validation-bulk-builders-retrieval-quick-bounded-semantic-0/trace.json",
+      "original_bytes": 22544,
+      "sha256": "94885b5161448cb01522003d998498810da8680db4ad6577c4c2a46bb37d7094"
+    },
+    {
+      "path": "trials/validation-bulk-builders-retrieval-quick-bounded-semantic-0/attempts.jsonl",
+      "original_bytes": 16943,
+      "sha256": "027a1fe0030c63f1920da490cb41db746052e969ce3f1391d61b7bd972a0633c"
+    },
+    {
+      "path": "trials/validation-bulk-builders-retrieval-quick-bounded-semantic-0/runtime.json",
+      "original_bytes": 2925,
+      "sha256": "d0e0d12672b324cdf4b47badc0b5bcfac81d83ab651e4e9f6c7dfa0831830598"
+    },
+    {
+      "path": "trials/validation-bulk-builders-retrieval-quick-bounded-semantic-0/runtime-request.json",
+      "original_bytes": 1249,
+      "sha256": "22436b4731d77188d5195b886da079d74cac6352d461ed686b2e27928f24a549"
+    },
+    {
+      "path": "trials/validation-bulk-builders-retrieval-quick-bounded-semantic-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/validation-bulk-builders-retrieval-quick-bounded-semantic-0/planner.stdout",
+      "original_bytes": 3919,
+      "sha256": "48d78501bdaa819ecd64cf1b7f5363b127f8f1cbadfa24179202ab869d58a4c5"
+    },
+    {
+      "path": "trials/validation-guarded-words-deterministic-quick-bounded-semantic-0/request.json",
+      "original_bytes": 1589,
+      "sha256": "9c09e1dc7340ab068ef0d04845045e9e6d30856e53e23c542703e0484006cc9e"
+    },
+    {
+      "path": "trials/validation-guarded-words-deterministic-quick-bounded-semantic-0/result.json",
+      "original_bytes": 1577,
+      "sha256": "d78199410de97eec219164ee6e948781be5f85b8d0e3ae8a34d2e976ed857162"
+    },
+    {
+      "path": "trials/validation-guarded-words-deterministic-quick-bounded-semantic-0/worker.json",
+      "original_bytes": 224,
+      "sha256": "28ff29ba4de0feeb6db3d95f37958e6703801fe7598807e0d3f1abb1913d35e2"
+    },
+    {
+      "path": "trials/validation-guarded-words-deterministic-quick-bounded-semantic-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "0495447b6aa02a778cd47081f720fcdf174f4d3716f9bf8ca06856ac77d9bd03"
+    },
+    {
+      "path": "trials/validation-guarded-words-deterministic-quick-bounded-semantic-0/best-checked-plan.json",
+      "original_bytes": 20589,
+      "sha256": "96ecdcba3b7b1ca351d265be92a32d2080da300ccd8efcb8682cf837769652c1"
+    },
+    {
+      "path": "trials/validation-guarded-words-deterministic-quick-bounded-semantic-0/trace.json",
+      "original_bytes": 5554,
+      "sha256": "0268297bcdd0db34e2554662cc825c95cf41cdd0c0a9925a0dea025b151bf15b"
+    },
+    {
+      "path": "trials/validation-guarded-words-deterministic-quick-bounded-semantic-0/attempts.jsonl",
+      "original_bytes": 3954,
+      "sha256": "928092a1e5c36109d561e04ccaa1d4a5a7d871683de32ed04f3c491052d2adee"
+    },
+    {
+      "path": "trials/validation-guarded-words-deterministic-quick-bounded-semantic-0/runtime.json",
+      "original_bytes": 2886,
+      "sha256": "c74b492509e1d6371f4f7a791938510f63c71c8069e3a8936738b12b3be310c6"
+    },
+    {
+      "path": "trials/validation-guarded-words-deterministic-quick-bounded-semantic-0/runtime-request.json",
+      "original_bytes": 2490,
+      "sha256": "d0242cf2d1a5044660fb7b46236f0aadea2dd5488c3c09bc556bc113204cbec2"
+    },
+    {
+      "path": "trials/validation-guarded-words-deterministic-quick-bounded-semantic-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/validation-guarded-words-deterministic-quick-bounded-semantic-0/planner.stdout.gz",
+      "original_bytes": 225497,
+      "sha256": "3f936ea836133b50dcbf9951f8a1137dfca2034ef634c3ead498dbfa56b165fb"
+    },
+    {
+      "path": "trials/validation-guarded-words-llm-quick-bounded-semantic-0/request.json",
+      "original_bytes": 1569,
+      "sha256": "04c697d0a52857cb1853a1895e0c9adc0068bf204e8a155b4e54dc18374caa66"
+    },
+    {
+      "path": "trials/validation-guarded-words-llm-quick-bounded-semantic-0/result.json",
+      "original_bytes": 2658,
+      "sha256": "29b53a988c0d5013fd51b851104a331443e11fab805e1babca8655ee5893c8e2"
+    },
+    {
+      "path": "trials/validation-guarded-words-llm-quick-bounded-semantic-0/worker.json",
+      "original_bytes": 1486,
+      "sha256": "53296c25cf56970fa914401a2460a97fe1d1cf34344754657b46f8b29d18beeb"
+    },
+    {
+      "path": "trials/validation-guarded-words-llm-quick-bounded-semantic-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "0495447b6aa02a778cd47081f720fcdf174f4d3716f9bf8ca06856ac77d9bd03"
+    },
+    {
+      "path": "trials/validation-guarded-words-llm-quick-bounded-semantic-0/best-checked-plan.json",
+      "original_bytes": 20589,
+      "sha256": "96ecdcba3b7b1ca351d265be92a32d2080da300ccd8efcb8682cf837769652c1"
+    },
+    {
+      "path": "trials/validation-guarded-words-llm-quick-bounded-semantic-0/trace.json",
+      "original_bytes": 6861,
+      "sha256": "703ca0689fe2b32056f6bf99018a4aa7c05146a0789212a71a2ee262d713d88e"
+    },
+    {
+      "path": "trials/validation-guarded-words-llm-quick-bounded-semantic-0/attempts.jsonl",
+      "original_bytes": 4941,
+      "sha256": "61f63e1076c32d78e4af4cdecc5886b2b5ec2d589306599d960832a5cf19bfcc"
+    },
+    {
+      "path": "trials/validation-guarded-words-llm-quick-bounded-semantic-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/validation-guarded-words-llm-quick-bounded-semantic-0/planner.stdout.gz",
+      "original_bytes": 225520,
+      "sha256": "14ab7c68e9a3ffa0f7883dd29a9d8ff707417b96d5cff9815381c79e87d11161"
+    },
+    {
+      "path": "trials/validation-guarded-words-llm-quick-bounded-semantic-0/llm/source.core.json",
+      "original_bytes": 1723,
+      "sha256": "7af12c8b279b1d0bc0c2d671f441d89c3c94c5ed466c092e16ef91a52eb6e4f9"
+    },
+    {
+      "path": "trials/validation-guarded-words-llm-quick-bounded-semantic-0/llm/subject.json",
+      "original_bytes": 59681,
+      "sha256": "987ddb0735e847c7b80a3182a933d4df9f1659300386855a47c5f6f9a4e5168f"
+    },
+    {
+      "path": "trials/validation-guarded-words-llm-quick-bounded-semantic-0/llm/obligations.json",
+      "original_bytes": 276,
+      "sha256": "3c2c920c0414f9de7bb041c55376189753052636f2bc1d5b0bd0aee0e856b455"
+    },
+    {
+      "path": "trials/validation-guarded-words-llm-quick-bounded-semantic-0/llm/attempts.json",
+      "original_bytes": 1072,
+      "sha256": "bdcd564bbd45950223f1fd320e99005daa1cb0c92ca4ac5511f5bff9dc52abe3"
+    },
+    {
+      "path": "trials/validation-guarded-words-llm-quick-bounded-semantic-0/llm/usage.json",
+      "original_bytes": 1282,
+      "sha256": "ae3ed9c4bbd56744537f7cf39f4e794b788b4820896baf78199a4153a7eacdf7"
+    },
+    {
+      "path": "trials/validation-guarded-words-llm-quick-bounded-semantic-0/llm/reply-schema.json",
+      "original_bytes": 135,
+      "sha256": "ab00eb258db37e04586d929a2063a51462403844bf7d818745d3a6b444cf0859"
+    },
+    {
+      "path": "trials/validation-guarded-words-ranker-quick-bounded-semantic-0/request.json",
+      "original_bytes": 1575,
+      "sha256": "1d4605fc1ded8bff663aedbbeb99ea8d80697435402fa4f2ea082bc46be8fb29"
+    },
+    {
+      "path": "trials/validation-guarded-words-ranker-quick-bounded-semantic-0/result.json",
+      "original_bytes": 1534,
+      "sha256": "00cf435c8ec87d16e31740a57cffe00618013a8bc9b6757f9501137791741c37"
+    },
+    {
+      "path": "trials/validation-guarded-words-ranker-quick-bounded-semantic-0/worker.json",
+      "original_bytes": 224,
+      "sha256": "f983b118ad00164b513a3bacd8542d0e9fe04fcc5a2eecde82986aac89709aa8"
+    },
+    {
+      "path": "trials/validation-guarded-words-ranker-quick-bounded-semantic-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "0495447b6aa02a778cd47081f720fcdf174f4d3716f9bf8ca06856ac77d9bd03"
+    },
+    {
+      "path": "trials/validation-guarded-words-ranker-quick-bounded-semantic-0/best-checked-plan.json",
+      "original_bytes": 20589,
+      "sha256": "96ecdcba3b7b1ca351d265be92a32d2080da300ccd8efcb8682cf837769652c1"
+    },
+    {
+      "path": "trials/validation-guarded-words-ranker-quick-bounded-semantic-0/trace.json",
+      "original_bytes": 5554,
+      "sha256": "83bc83c569b355bec71d0d1f19eba98e33fcab26ed0edd438eca946b35acdf93"
+    },
+    {
+      "path": "trials/validation-guarded-words-ranker-quick-bounded-semantic-0/attempts.jsonl",
+      "original_bytes": 3954,
+      "sha256": "283116f66b4ff4649b9207206ca0854f16b43f4b806f26547a0f3be9bdeee1a3"
+    },
+    {
+      "path": "trials/validation-guarded-words-ranker-quick-bounded-semantic-0/runtime.json",
+      "original_bytes": 2885,
+      "sha256": "90c939c62bc6b309fdf8f248b237aaf358ba8b2fb0d1f5311dc5db3f8c175487"
+    },
+    {
+      "path": "trials/validation-guarded-words-ranker-quick-bounded-semantic-0/runtime-request.json",
+      "original_bytes": 2476,
+      "sha256": "347409e574b1e47f46419b36008c48e334e967f335e0436df86d6ba654a155a3"
+    },
+    {
+      "path": "trials/validation-guarded-words-ranker-quick-bounded-semantic-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/validation-guarded-words-ranker-quick-bounded-semantic-0/planner.stdout.gz",
+      "original_bytes": 181879,
+      "sha256": "7b122e82d603b5cc2b77841a33887d8a6c9edc90ba4e35a8e6863a886625e0a6"
+    },
+    {
+      "path": "trials/validation-guarded-words-retrieval-quick-bounded-semantic-0/request.json",
+      "original_bytes": 1581,
+      "sha256": "bab57301d7632d95422003637ec009efa4faf5f53b4ebc095f6adb94210cd07e"
+    },
+    {
+      "path": "trials/validation-guarded-words-retrieval-quick-bounded-semantic-0/result.json",
+      "original_bytes": 1577,
+      "sha256": "42623198c0cfc4096e366bffdb33004a824746ed10405cd0ef3f6b096147c23e"
+    },
+    {
+      "path": "trials/validation-guarded-words-retrieval-quick-bounded-semantic-0/worker.json",
+      "original_bytes": 225,
+      "sha256": "1f188cb79b619576c04b2d41430d4c34f6ddea2f898bc9219ee4cbeda2e3c282"
+    },
+    {
+      "path": "trials/validation-guarded-words-retrieval-quick-bounded-semantic-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "0495447b6aa02a778cd47081f720fcdf174f4d3716f9bf8ca06856ac77d9bd03"
+    },
+    {
+      "path": "trials/validation-guarded-words-retrieval-quick-bounded-semantic-0/best-checked-plan.json",
+      "original_bytes": 27456,
+      "sha256": "3b23d3d5746e3a918ba34beeb9f190636a0056fefc756d07609621de9cd69b78"
+    },
+    {
+      "path": "trials/validation-guarded-words-retrieval-quick-bounded-semantic-0/trace.json",
+      "original_bytes": 10787,
+      "sha256": "98bba13267ae14ea1b933340c3b8f1e2b06b07a869e19ce32faf3b0163de2d2e"
+    },
+    {
+      "path": "trials/validation-guarded-words-retrieval-quick-bounded-semantic-0/attempts.jsonl",
+      "original_bytes": 7908,
+      "sha256": "0c98f95f95b70901c8263ce5f0fa3a822fac871d64345255b7a015e09aaeb904"
+    },
+    {
+      "path": "trials/validation-guarded-words-retrieval-quick-bounded-semantic-0/runtime.json",
+      "original_bytes": 2876,
+      "sha256": "6b030d51a0c3ac8076b8d785b0fec2e1dc4a321b9adb5136528a57e7fc96591f"
+    },
+    {
+      "path": "trials/validation-guarded-words-retrieval-quick-bounded-semantic-0/runtime-request.json",
+      "original_bytes": 2482,
+      "sha256": "0874959018b6c293218cfba41a4e3a8bdaa5d059c08f2ea64c40e25e5cfaafd9"
+    },
+    {
+      "path": "trials/validation-guarded-words-retrieval-quick-bounded-semantic-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/validation-guarded-words-retrieval-quick-bounded-semantic-0/planner.stdout",
+      "original_bytes": 9589,
+      "sha256": "03384a7c9aed03920a3953f1fd8a79b49c23ebc77902a3cee5ced8540300720a"
+    }
+  ],
+  "excluded": "Private indexes, temporary compiler files, generated programs and base object bodies; rebuild from pinned source."
+}

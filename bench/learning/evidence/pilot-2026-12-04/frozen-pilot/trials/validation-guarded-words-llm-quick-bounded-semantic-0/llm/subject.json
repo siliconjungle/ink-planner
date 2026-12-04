@@ -1,0 +1,2492 @@
+{
+  "schema": 1,
+  "semantics": "ink-semantic-terms-v1",
+  "input_core_sha256": "e99ab21f116abfb912c26fbbca7fdd4c22679bf228b12690650364e3521a0d95",
+  "functions": {
+    "bounded": {
+      "sort": {
+        "Value": "U32"
+      },
+      "node": {
+        "Op": [
+          "call:choose",
+          [
+            {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:&&",
+                  [
+                    {
+                      "sort": {
+                        "Value": "Bool"
+                      },
+                      "node": {
+                        "Op": [
+                          "binary:<",
+                          [
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Free": "x"
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Free": "y"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "Bool"
+                      },
+                      "node": {
+                        "Op": [
+                          "binary:<=",
+                          [
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Free": "y"
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Word": 256
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "sort": {
+                "Value": "U32"
+              },
+              "node": {
+                "Op": [
+                  "call:word_and",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Word": 255
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "sort": {
+                "Value": "U32"
+              },
+              "node": {
+                "Free": "x"
+              }
+            }
+          ]
+        ]
+      }
+    },
+    "collision": {
+      "sort": {
+        "Value": "Bool"
+      },
+      "node": {
+        "Op": [
+          "call:choose",
+          [
+            {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Op": [
+                          "binary:*",
+                          [
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Free": "x"
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Word": 2
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Word": 8
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          ]
+        ]
+      }
+    },
+    "excluded": {
+      "sort": {
+        "Value": "Bool"
+      },
+      "node": {
+        "Op": [
+          "call:choose",
+          [
+            {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Op": [
+                          "binary:+",
+                          [
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Free": "x"
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Word": 3
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Word": 7
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          ]
+        ]
+      }
+    },
+    "mapped": {
+      "sort": {
+        "Value": {
+          "List": "U32"
+        }
+      },
+      "node": {
+        "Op": [
+          "method:map",
+          [
+            {
+              "sort": {
+                "Value": {
+                  "List": "U32"
+                }
+              },
+              "node": {
+                "Free": "xs"
+              }
+            },
+            {
+              "sort": {
+                "Arrow": [
+                  {
+                    "Value": "U32"
+                  },
+                  {
+                    "Value": "U32"
+                  }
+                ]
+              },
+              "node": {
+                "Lambda": {
+                  "sort": {
+                    "Value": "U32"
+                  },
+                  "node": {
+                    "Op": [
+                      "binary:+",
+                      [
+                        {
+                          "sort": {
+                            "Value": "U32"
+                          },
+                          "node": {
+                            "Op": [
+                              "call:bounded",
+                              [
+                                {
+                                  "sort": {
+                                    "Value": "U32"
+                                  },
+                                  "node": {
+                                    "Bound": 0
+                                  }
+                                },
+                                {
+                                  "sort": {
+                                    "Value": "U32"
+                                  },
+                                  "node": {
+                                    "Word": 256
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        },
+                        {
+                          "sort": {
+                            "Value": "U32"
+                          },
+                          "node": {
+                            "Word": 1
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        ]
+      }
+    },
+    "reversed": {
+      "sort": {
+        "Value": "Bool"
+      },
+      "node": {
+        "Op": [
+          "call:choose",
+          [
+            {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Op": [
+                          "binary:-",
+                          [
+                            {
+                              "sort": {
+                                "Value": "U64"
+                              },
+                              "node": {
+                                "Word": 3
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": "U64"
+                              },
+                              "node": {
+                                "Free": "x"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Op": [
+                          "binary:-",
+                          [
+                            {
+                              "sort": {
+                                "Value": "U64"
+                              },
+                              "node": {
+                                "Word": 3
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": "U64"
+                              },
+                              "node": {
+                                "Word": 4
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          ]
+        ]
+      }
+    },
+    "wrap64": {
+      "sort": {
+        "Value": "Bool"
+      },
+      "node": {
+        "Op": [
+          "call:choose",
+          [
+            {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Word": 0
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Op": [
+                          "binary:+",
+                          [
+                            {
+                              "sort": {
+                                "Value": "U64"
+                              },
+                              "node": {
+                                "Free": "x"
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": "U64"
+                              },
+                              "node": {
+                                "Word": 3
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Word": 3
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "contexts": {
+    "bounded": [
+      {
+        "path": [
+          0,
+          1
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U32"
+          },
+          "y": {
+            "Value": "U32"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:<",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "y"
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          0,
+          1,
+          0
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U32"
+          },
+          "y": {
+            "Value": "U32"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:<",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "y"
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          0,
+          1,
+          1
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U32"
+          },
+          "y": {
+            "Value": "U32"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:<",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "y"
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U32"
+          },
+          "y": {
+            "Value": "U32"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:&&",
+                  [
+                    {
+                      "sort": {
+                        "Value": "Bool"
+                      },
+                      "node": {
+                        "Op": [
+                          "binary:<",
+                          [
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Free": "x"
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Free": "y"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "Bool"
+                      },
+                      "node": {
+                        "Op": [
+                          "binary:<=",
+                          [
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Free": "y"
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Word": 256
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          0
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U32"
+          },
+          "y": {
+            "Value": "U32"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:&&",
+                  [
+                    {
+                      "sort": {
+                        "Value": "Bool"
+                      },
+                      "node": {
+                        "Op": [
+                          "binary:<",
+                          [
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Free": "x"
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Free": "y"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "Bool"
+                      },
+                      "node": {
+                        "Op": [
+                          "binary:<=",
+                          [
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Free": "y"
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Word": 256
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          1
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U32"
+          },
+          "y": {
+            "Value": "U32"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:&&",
+                  [
+                    {
+                      "sort": {
+                        "Value": "Bool"
+                      },
+                      "node": {
+                        "Op": [
+                          "binary:<",
+                          [
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Free": "x"
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Free": "y"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "Bool"
+                      },
+                      "node": {
+                        "Op": [
+                          "binary:<=",
+                          [
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Free": "y"
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Word": 256
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          2
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U32"
+          },
+          "y": {
+            "Value": "U32"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:&&",
+                  [
+                    {
+                      "sort": {
+                        "Value": "Bool"
+                      },
+                      "node": {
+                        "Op": [
+                          "binary:<",
+                          [
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Free": "x"
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Free": "y"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "Bool"
+                      },
+                      "node": {
+                        "Op": [
+                          "binary:<=",
+                          [
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Free": "y"
+                              }
+                            },
+                            {
+                              "sort": {
+                                "Value": "U32"
+                              },
+                              "node": {
+                                "Word": 256
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": false
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "collision": [
+      {
+        "path": [
+          1
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U32"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          0
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U32"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          0,
+          0
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U32"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          0,
+          1
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U32"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          1
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U32"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          2
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U32"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": false
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "excluded": [
+      {
+        "path": [
+          1
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U32"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          0
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U32"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          0,
+          0
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U32"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          0,
+          1
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U32"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          1
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U32"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          2
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U32"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U32"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": false
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "reversed": [
+      {
+        "path": [
+          1
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U64"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          0
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U64"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          0,
+          0
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U64"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          0,
+          1
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U64"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          1
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U64"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          1,
+          0
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U64"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          1,
+          1
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U64"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          2
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U64"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Word": 4
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": false
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "wrap64": [
+      {
+        "path": [
+          1
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U64"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Word": 0
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          0
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U64"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Word": 0
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          0,
+          0
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U64"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Word": 0
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          0,
+          1
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U64"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Word": 0
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          1,
+          1
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U64"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Word": 0
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          2
+        ],
+        "parameters": {
+          "x": {
+            "Value": "U64"
+          }
+        },
+        "conditions": [
+          {
+            "from": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Op": [
+                  "binary:!=",
+                  [
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Free": "x"
+                      }
+                    },
+                    {
+                      "sort": {
+                        "Value": "U64"
+                      },
+                      "node": {
+                        "Word": 0
+                      }
+                    }
+                  ]
+                ]
+              }
+            },
+            "to": {
+              "sort": {
+                "Value": "Bool"
+              },
+              "node": {
+                "Bool": false
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "unavailable": []
+}

@@ -106,6 +106,26 @@
     {
       "path": "build/learning-layout-suite.log",
       "reason": "Owned benchmark validation log; compact published evidence retained before retirement"
+    },
+    {
+      "path": "build/learning-provider-catalogue-control",
+      "reason": "Owned availability/protocol control; raw replies, usage and checker verdict retained in published evidence"
+    },
+    {
+      "path": "build/learning-provider-preflight",
+      "reason": "Owned availability/protocol control; raw replies, usage and checker verdict retained in published evidence"
+    },
+    {
+      "path": "build/learning-provider-preflight-v2",
+      "reason": "Owned availability/protocol control; raw replies, usage and checker verdict retained in published evidence"
+    },
+    {
+      "path": "build/learning-provider-preflight.log",
+      "reason": "Owned availability/protocol control; raw replies, usage and checker verdict retained in published evidence"
+    },
+    {
+      "path": "build/learning-provider-preflight-v2.log",
+      "reason": "Owned availability/protocol control; raw replies, usage and checker verdict retained in published evidence"
     }
   ]
 }
