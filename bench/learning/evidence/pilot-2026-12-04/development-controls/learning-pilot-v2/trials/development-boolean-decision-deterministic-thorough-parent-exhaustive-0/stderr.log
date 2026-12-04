@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/james/Documents/ChatGPT/3d-modelling/research/ink-adaptive-planner-main/ink_planner/learning_trial.py", line 113, in <module>
+    main()
+  File "/Users/james/Documents/ChatGPT/3d-modelling/research/ink-adaptive-planner-main/ink_planner/learning_trial.py", line 56, in main
+    raise ValueError('experiment implementation changed before worker startup')
+ValueError: experiment implementation changed before worker startup

@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "environment.json",
+      "original_bytes": 1611,
+      "sha256": "0f9e3217590068d3c2ecafc65afb1186b5c849fdf1f09b531cfeb17bb4b1a5f3"
+    },
+    {
+      "path": "manifest.json",
+      "original_bytes": 5952,
+      "sha256": "95ed1a164d572bce6f51a4e76f2ff4be9a67407194dfddae8839bc1faddb6cce"
+    },
+    {
+      "path": "base-snapshot.json",
+      "original_bytes": 127,
+      "sha256": "d2e0f5e3b35e5edb8cf5bb2e7e5e88764dfd455932fa03f20a225cb25fb7ba53"
+    },
+    {
+      "path": "base-names.json.gz",
+      "original_bytes": 1046855,
+      "sha256": "be716c1e3324b5577c580c2190ad6b2e00c9ca5f0c3ed55316705944ecaaec2b"
+    },
+    {
+      "path": "model.json",
+      "original_bytes": 325,
+      "sha256": "a815f7a0855dd6187a7e27e340566616501216d697e773702bbe0db844d3ee65"
+    },
+    {
+      "path": "retrieval.json",
+      "original_bytes": 59,
+      "sha256": "7204afba73f4678b9c5f8ea7abd86d2706ed6dd72c33e7df1ff95ea4cce39bfa"
+    },
+    {
+      "path": "training-cost.json",
+      "original_bytes": 172,
+      "sha256": "29d51127e24b8a7114ec4c111c835829da862e91e26fc91694e7a1f242c4ade6"
+    },
+    {
+      "path": "training-results.json",
+      "original_bytes": 2438,
+      "sha256": "a29678d41cc82eec23773a380a6f160ae41e69c650f0d81e7a270e186d44eb52"
+    },
+    {
+      "path": "training-trajectories.json",
+      "original_bytes": 26603,
+      "sha256": "b0b20f6e5d19125753ffab7b32c7c2ea0d518e0be64315b5fa29d00b60947d29"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/request.json",
+      "original_bytes": 1542,
+      "sha256": "b924b2a3d179232e302e614343979f789d2cf05523cfcf38927b8693d2bef3d5"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/result.json",
+      "original_bytes": 1217,
+      "sha256": "d38b2475cf016597380eabaef2f08f5730182162770098045c9092800135e8fe"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/worker.json",
+      "original_bytes": 79,
+      "sha256": "c958b8775c5d299ac3029db293237da6a288d46f054670a919037bfde359d8af"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "328548959f57bbea4e38d3de0a1deb4e6c4925a4836f5bbfa4110e551a9c43eb"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/trace.json",
+      "original_bytes": 15808,
+      "sha256": "b0c6d3db34f487412495416cb56e163de69dd1e35c524397d4a064f1f4cf8446"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/attempts.jsonl",
+      "original_bytes": 11803,
+      "sha256": "7167f641d8258aa8f588869f4db7c7319dcb5666fde3744073110d9a5d82c785"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/runtime.json",
+      "original_bytes": 2869,
+      "sha256": "ace2b503a1c39f9db151d84bb4b5db7c136fcf09fd759a35c6353da929db148e"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/runtime-request.json",
+      "original_bytes": 2542,
+      "sha256": "01df9464fb22530f4b211afd24c6ca2d516b926db109c085232184bcb3bd1971"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/train-ordered-mask-deterministic-quick-bounded-semantic-0/planner.stdout",
+      "original_bytes": 6885,
+      "sha256": "e20f614fcf3dcc0a477bb1b72609f42008a6559b8a5a50c2ff82ccd7f69bc0d4"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/request.json",
+      "original_bytes": 1551,
+      "sha256": "b1c4e67bdc4c68e4fb9b0d6d7701ba0cc0b1fc506f629df6d1253ceacaea4982"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/result.json",
+      "original_bytes": 1219,
+      "sha256": "44a1d17a8a4fb786790ffb58196fa8b4377ef7432c1937322c06d96dcda0377a"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/worker.json",
+      "original_bytes": 79,
+      "sha256": "7b94075e45132ff9018ffbb895781214681a6d10aaf8a56ed7e61950d6b00a15"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "699e5db9f918a030d731c8267896ac0da524c165ad09a6785af8d906584eff56"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/trace.json",
+      "original_bytes": 10797,
+      "sha256": "a556a531fbe46abe665b34db5e16ad434367d4cd9b003a063ff698f8e3185967"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/attempts.jsonl",
+      "original_bytes": 7970,
+      "sha256": "275ea64583fc2e789ec3e0e699b2117cde8c6218c207a95040a7e18ecd7f99e9"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/runtime.json",
+      "original_bytes": 2883,
+      "sha256": "881216c20dba2ba6eb3c9a0c4f68cd944cab5aa61b1922cf4e3f0e245fa0981d"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/runtime-request.json",
+      "original_bytes": 20212,
+      "sha256": "53c3adbaff81ab6673fa9c0ad59efe82db0412ff4f793348b2b592ac43b298e8"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/planner.stdout",
+      "original_bytes": 6751,
+      "sha256": "5520a3901ef84fdb07088a0b2a497f0a45582205bf4f232ecb69fe6ceaf49970"
+    }
+  ],
+  "excluded": "Private indexes, temporary compiler files, generated programs and base object bodies; rebuild from pinned source."
+}

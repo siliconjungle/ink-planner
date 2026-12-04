@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/james/Documents/ChatGPT/3d-modelling/research/ink-adaptive-planner-main/ink_planner/learning_trial.py", line 113, in <module>
+    main()
+  File "/Users/james/Documents/ChatGPT/3d-modelling/research/ink-adaptive-planner-main/ink_planner/learning_trial.py", line 81, in main
+    plan()
+  File "/Users/james/Documents/ChatGPT/3d-modelling/research/ink-adaptive-planner-main/ink_planner/compiled_planning.py", line 527, in main
+    if hashlib.sha256(compiler.read_bytes()).hexdigest()!=planner.compiler_hash or code_fingerprint()!=planner.code_hash:raise ValueError('compiler or planning knowledge changed during search')
+                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: compiler or planning knowledge changed during search

@@ -1,0 +1,53 @@
+{
+  "status": "development controls; never held-out effectiveness evidence",
+  "history": [
+    {
+      "run": "provider-control",
+      "finding": "Rejected wire grammar and insufficient token quota; no accepted law."
+    },
+    {
+      "run": "provider-checked",
+      "finding": "Actual pinned Codex model returned a law accepted by the real checker.",
+      "usage": [
+        {
+          "call": 0,
+          "status": "returned",
+          "input_tokens": 13948,
+          "output_tokens": 115,
+          "model": "gpt-6.1-sol",
+          "inference_started": true,
+          "dollar_cost": null,
+          "pricing": "ChatGPT account usage; no invoice rate available",
+          "cached_input_tokens": 0,
+          "response_bytes": 372,
+          "elapsed_ns": 6819952458
+        }
+      ]
+    },
+    {
+      "run": "pilot-development",
+      "finding": "Python compiler wrapper overhead caused timeout; replaced with native shared meter."
+    },
+    {
+      "run": "pilot-v1",
+      "finding": "Wrapper path changed compiler identity and profiling allocation was insufficient; excluded from comparison."
+    },
+    {
+      "run": "pilot-v2",
+      "finding": "Development calibration only; implementation changed before freeze, no validation used."
+    },
+    {
+      "run": "pilot-v3",
+      "finding": "Implementation fingerprint guard rejected preparation race; no evaluation consumed."
+    }
+  ],
+  "controls": {
+    "full_suite_tests": 379,
+    "full_suite_passed": true,
+    "source_built_compiler_targeted_tests": 16,
+    "targeted_passed": true,
+    "invalid_model_proof_rejected_and_repaired": true,
+    "package_wheel_contents_checked": true
+  },
+  "no_prior_validation_or_final_runs": true
+}

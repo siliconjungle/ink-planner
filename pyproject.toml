@@ -13,7 +13,7 @@ ann = ["hnswlib==0.8.0", "numpy>=1.24,<3"]
 [tool.setuptools]
 packages = ["ink_planner"]
 [tool.setuptools.package-data]
-ink_planner = ["kernels/*.ink", "hosts/*.mjs", "*.mjs", "*.rs.txt"]
+ink_planner = ["kernels/*.ink", "hosts/*.mjs", "*.mjs", "*.rs.txt", "learning_bootstrap/*.py", "learning_compiler_meter.c"]
 [project.scripts]
 ink-plan = "ink_planner.semantic_search:main"
 ink-route = "ink_planner.source_routing:main"
@@ -30,3 +30,4 @@ ink-plan-adaptive = "ink_planner.adaptive_search:main"
 ink-select-objective = "ink_planner.objective:main"
 
 ink-compile-plan = "ink_planner.compiled_planning:main"
+ink-learning-benchmark = "ink_planner.learning_benchmark:main"

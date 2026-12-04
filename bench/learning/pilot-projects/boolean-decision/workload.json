@@ -1,0 +1,1 @@
+{"phases":{"evaluation":[{"args":[false,false],"boundary":"trusted","function":"decision"},{"args":[true,false],"boundary":"trusted","function":"decision"},{"args":[true,true],"boundary":"trusted","function":"decision"}]},"schema":1,"scope":"Independent reference-checked evaluation calls; never supplied to planner selection or LLM"}

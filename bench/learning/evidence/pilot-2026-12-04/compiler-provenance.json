@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "distribution_commit": "1f03068349c8c8da4bfd8e1703b1557bf4f64596",
+  "core_tree": "24da838c0d98c9cec017ee0c018f3eb85706aae0",
+  "submodules": {
+    "abi": "7bb09a183799a1ac05e318079b7c6863947bef45",
+    "knowledge": "334ad8c7f579d2f62e2f6b13126ab618cb78e406",
+    "lowerings/gpu": "42119792b69de853d367ec9e65c777f0ffe47d0a",
+    "lowerings/js": "660be2b93f88b12b2d62b11e4b8ed3e62c904093",
+    "lowerings/rust": "9ae1d88e3ffdd23e1abf2288391650df011843e3",
+    "lowerings/wasm": "7d73c91cc65d76da5a2357977773b93fc915893c",
+    "native-support": "1f44aee121d91edc9135211e693b48c9e6c40d1c",
+    "planner": "c3e7ae6aadf8ab226481452c1e2065fa0c95b07b",
+    "runtime": "24bb0687228585eb1105c36a57acdd9b2c5b8832"
+  },
+  "compiler_sha256": "5c54195d885dacfb8282b7607a74f0cbf6b8f2c0ba9279edfe425696bdbf33ba",
+  "cargo_lock_sha256": "7675f01b095cb0cb51866455831818e12d5aec7ff3c1fed182a7184fe6167f07",
+  "build": "CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0 CARGO_PROFILE_DEV_DEBUG=0 cargo build --locked --bin ink",
+  "source_preflight": {
+    "command": "ink-cache prepare-sources ROOT --offline",
+    "source_config": null,
+    "direct_cargo_arguments": [],
+    "prepared_outside_measurement": true
+  },
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "note": "Only source and declared include files materialised from exact Git objects. No reports or whole proof stores copied."
+}

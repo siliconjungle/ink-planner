@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "environment.json",
+      "original_bytes": 1624,
+      "sha256": "40be1bb71c97690b0d4dbe9c286bf0646c9cac83990152beafe2949ac1240353"
+    },
+    {
+      "path": "manifest.json",
+      "original_bytes": 5952,
+      "sha256": "95ed1a164d572bce6f51a4e76f2ff4be9a67407194dfddae8839bc1faddb6cce"
+    },
+    {
+      "path": "base-snapshot.json",
+      "original_bytes": 127,
+      "sha256": "d2e0f5e3b35e5edb8cf5bb2e7e5e88764dfd455932fa03f20a225cb25fb7ba53"
+    },
+    {
+      "path": "base-names.json.gz",
+      "original_bytes": 1046855,
+      "sha256": "be716c1e3324b5577c580c2190ad6b2e00c9ca5f0c3ed55316705944ecaaec2b"
+    },
+    {
+      "path": "training-results.json",
+      "original_bytes": 947,
+      "sha256": "9b6835299469df7fcec9dfbf530cd3573626d6fa4160358d7dd6218c7f7eff0d"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/request.json",
+      "original_bytes": 1551,
+      "sha256": "860733340ef8dfad734c09c5b448d6989171f4bc5508511131a82080c63714be"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/result.json",
+      "original_bytes": 945,
+      "sha256": "deb2f66e1d839388a1a143fdc97f62e96a8e116534568f34914dc35a12cbbd78"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/worker.json",
+      "original_bytes": 122,
+      "sha256": "415aff324c535df9888383c18a30b83f4e632394f1fa62d533cc5edd0af3e01a"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/best-checked-plan.json",
+      "original_bytes": 12728,
+      "sha256": "f48a1fb2aa052d9e8f48b9328f4038285234e8cb21d9edf8fe112f4ff888ea3f"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/trace.json",
+      "original_bytes": 7608,
+      "sha256": "ed9c0a0000d98b551d4e18f862d3beb60a2f49ea628e492f230de1fb70301588"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/attempts.jsonl",
+      "original_bytes": 7606,
+      "sha256": "5c09a488ee7004b2c65ee605762f4e3fdb4d4df235d33445c15440f84cb344a6"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/stderr.log",
+      "original_bytes": 1032,
+      "sha256": "213cff90ae84e4e18a2ba967d933fb516de50f21991ef2c0c6ec1618709c5f12"
+    },
+    {
+      "path": "trials/train-telemetry-total-deterministic-quick-bounded-semantic-0/planner.stdout",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "excluded": "Private indexes, temporary compiler files, generated programs and base object bodies; rebuild from pinned source."
+}

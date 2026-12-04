@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "environment.json",
+      "original_bytes": 1443,
+      "sha256": "b08acc9ec88d5e049cbd7d49b962ab6586008248e5aac82e83f3d8428fbaa062"
+    },
+    {
+      "path": "manifest.json",
+      "original_bytes": 5854,
+      "sha256": "ea078a5c0d5d1e14e94716e470e6ef8df4d0d9d79c58988988348ec28a5148da"
+    },
+    {
+      "path": "base-snapshot.json",
+      "original_bytes": 127,
+      "sha256": "d2e0f5e3b35e5edb8cf5bb2e7e5e88764dfd455932fa03f20a225cb25fb7ba53"
+    },
+    {
+      "path": "base-names.json.gz",
+      "original_bytes": 1046855,
+      "sha256": "be716c1e3324b5577c580c2190ad6b2e00c9ca5f0c3ed55316705944ecaaec2b"
+    },
+    {
+      "path": "model.json",
+      "original_bytes": 308,
+      "sha256": "a082294a4a01eaf8bbc1a63fb63792f38546b588c085a1c30dc41c4cf8538ba7"
+    },
+    {
+      "path": "retrieval.json",
+      "original_bytes": 59,
+      "sha256": "7204afba73f4678b9c5f8ea7abd86d2706ed6dd72c33e7df1ff95ea4cce39bfa"
+    },
+    {
+      "path": "training-cost.json",
+      "original_bytes": 172,
+      "sha256": "35a0b61608235a5e75de0fcec70728cdb0065d045e2a3f33efaff394011dabfe"
+    },
+    {
+      "path": "training-results.json",
+      "original_bytes": 1856,
+      "sha256": "e7b05afd94ef4d30fab0b27e5b05fa47a84b96244fc4f0d1ee2088aa9d12446f"
+    },
+    {
+      "path": "training-trajectories.json",
+      "original_bytes": 16229,
+      "sha256": "4e9fd0aae16c0272290e0a3518a898cf373873b9d24af848013097c27c377276"
+    },
+    {
+      "path": "trials/train-boolean-decision-deterministic-balanced-0/request.json",
+      "original_bytes": 1573,
+      "sha256": "f2b2a28362c469dc56f5c740feabd957129ad96822c8ff83bb85ed6ef595cac7"
+    },
+    {
+      "path": "trials/train-boolean-decision-deterministic-balanced-0/result.json",
+      "original_bytes": 786,
+      "sha256": "7ee70ac054e006a4a044757e98db58090d7f0a56d54351e10960c9314f94fcf1"
+    },
+    {
+      "path": "trials/train-boolean-decision-deterministic-balanced-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "a5946c19d877cf099120c4b9eb6ba7af96a2b0e168405ff634a53775f31043ad"
+    },
+    {
+      "path": "trials/train-boolean-decision-deterministic-balanced-0/attempts.jsonl",
+      "original_bytes": 13128,
+      "sha256": "c7b868ad3d18bf7dd7e88ac2940dea491b9ec0b444ebb1eb40bd71df36d7dd95"
+    },
+    {
+      "path": "trials/train-boolean-decision-deterministic-balanced-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/train-boolean-decision-deterministic-balanced-0/planner.stdout",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/train-plain-projection-deterministic-balanced-0/request.json",
+      "original_bytes": 1573,
+      "sha256": "8e17f0e2e73ad6f6d3d64dd122959d6820e382a40dec5420737efd0de386a2f5"
+    },
+    {
+      "path": "trials/train-plain-projection-deterministic-balanced-0/result.json",
+      "original_bytes": 1068,
+      "sha256": "f76ab802cc57cfc144ac5d12f3680de1e1829e4e1c3662b5d8dc60d518ddef30"
+    },
+    {
+      "path": "trials/train-plain-projection-deterministic-balanced-0/worker.json",
+      "original_bytes": 79,
+      "sha256": "1defd48b803444d82f1b348e1db09afa57c2d4761356d952f4b8388e5d54c568"
+    },
+    {
+      "path": "trials/train-plain-projection-deterministic-balanced-0/plan.json",
+      "original_bytes": 146,
+      "sha256": "c94e56d969cc59e43ff931d7bea61e8cb8b6f61aaf3bffc610ec67488e2290a6"
+    },
+    {
+      "path": "trials/train-plain-projection-deterministic-balanced-0/trace.json",
+      "original_bytes": 16229,
+      "sha256": "4e9fd0aae16c0272290e0a3518a898cf373873b9d24af848013097c27c377276"
+    },
+    {
+      "path": "trials/train-plain-projection-deterministic-balanced-0/attempts.jsonl",
+      "original_bytes": 11803,
+      "sha256": "7eb4ee13d1f50f028672f2b70b7e61b5c657ac264238fb821832815f34eb6c05"
+    },
+    {
+      "path": "trials/train-plain-projection-deterministic-balanced-0/runtime.json",
+      "original_bytes": 2810,
+      "sha256": "3789b2367c02ddd112050fe432385621ea6e6cc3cea6e1541f17e66294f3b66d"
+    },
+    {
+      "path": "trials/train-plain-projection-deterministic-balanced-0/runtime-request.json",
+      "original_bytes": 4683,
+      "sha256": "89b5219d0845e190bbbdbafa30266507026460e079d089ce57ac1da8df6576fe"
+    },
+    {
+      "path": "trials/train-plain-projection-deterministic-balanced-0/stderr.log",
+      "original_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "trials/train-plain-projection-deterministic-balanced-0/planner.stdout",
+      "original_bytes": 5237,
+      "sha256": "a517d525d1e11e87d437adb1fe8338cf7dfb8670c0aa709dae3ac284f8cff262"
+    }
+  ],
+  "excluded": "Private indexes, temporary compiler files, generated programs and base object bodies; rebuild from pinned source."
+}

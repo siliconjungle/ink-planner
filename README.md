@@ -600,3 +600,13 @@ readbacks. Fresh processes and disjoint normalized holdout inputs are mandatory
 for its default comparison. It exports canonical timing-only observation proposals;
 whole-browser peak memory remains unknown. This does not enable automatic GPU
 selection, transfer CPU costs, or change the runtime baseline.
+
+### Reproducible learning experiment
+
+[`ink-learning-benchmark`](docs/learning-benchmark.md) compares the existing
+compiled search, checked-knowledge retrieval, a training-only candidate ranker,
+and LLM proposal/repair under a shared complete-compilation budget. Project and
+family splits, a frozen configuration and a durable single-use evaluation ledger
+keep development separate from final evaluation. The published-module pilot is
+explicitly a pilot; it does not establish gains on whole unseen projects, and
+does not enable LLM fine-tuning or a production learned-search default.

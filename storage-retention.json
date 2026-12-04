@@ -24,7 +24,88 @@
     {
       "path": "research/rewrite_search.py",
       "reason": "Required planner source, regression fixture or exact test dependency"
+    },
+    {
+      "path": "bench/learning",
+      "reason": "Maintained learning protocol, pinned pilot modules and unopened final metadata"
+    },
+    {
+      "path": "docs/learning-benchmark.md",
+      "reason": "Frozen benchmark procedure, limits, metrics and evidence interpretation"
+    },
+    {
+      "path": "bench/learning/evidence",
+      "reason": "Compact reproducibility and positive/negative pilot evidence"
     }
   ],
-  "safe_to_remove": []
+  "safe_to_remove": [
+    {
+      "path": "build/learning-provider-control",
+      "reason": "Owned provider protocol control; retained usage summary in experiment evidence"
+    },
+    {
+      "path": "build/learning-pilot-development",
+      "reason": "Owned pilot training/calibration outputs; selected receipts and sources retained before retirement"
+    },
+    {
+      "path": "build/learning-pilot-v1",
+      "reason": "Owned pilot outputs; preserve selected reproduction inputs and publish receipts before retirement"
+    },
+    {
+      "path": "build/learning-pilot-v2",
+      "reason": "Owned learning benchmark validation/dependency outputs; publish selected reproduction receipts before retirement"
+    },
+    {
+      "path": "build/learning-provider-checked",
+      "reason": "Owned learning benchmark validation/dependency outputs; publish selected reproduction receipts before retirement"
+    },
+    {
+      "path": "build/learning-deps",
+      "reason": "Owned learning benchmark validation/dependency outputs; publish selected reproduction receipts before retirement"
+    },
+    {
+      "path": "build/learning-deps-install.log",
+      "reason": "Owned learning benchmark validation/dependency outputs; publish selected reproduction receipts before retirement"
+    },
+    {
+      "path": "build/learning-pilot-v3",
+      "reason": "Owned final pilot outputs; keep frozen protocol and publish selected results/failed attempts before retiring local indexes and reports"
+    },
+    {
+      "path": "build/learning-pilot-v4",
+      "reason": "Owned final pilot inputs/indexes/results; publish selected compact evidence before retirement"
+    },
+    {
+      "path": "build/learning-full-suite.log",
+      "reason": "Owned regression log; retained summarized validation and compressed log before retirement"
+    },
+    {
+      "path": "build/learning-compiler-target",
+      "reason": "Owned pinned compiler validation build; exact pins and build instructions retained in GitHub"
+    },
+    {
+      "path": "build/learning-compiler-build.log",
+      "reason": "Owned compiler build log; selected provenance retained"
+    },
+    {
+      "path": "build/learning-test-layout",
+      "reason": "Owned minimal full-suite layout; only source/tests copied and immutable dependencies referenced"
+    },
+    {
+      "path": "build/learning-wheel",
+      "reason": "Owned package validation artifact; package source and content assertions retained"
+    },
+    {
+      "path": "build/learning-build-deps",
+      "reason": "Owned pinned build-tool installation used only for packaging validation"
+    },
+    {
+      "path": "build/learning-focused-final.log",
+      "reason": "Owned benchmark validation log; compact published evidence retained before retirement"
+    },
+    {
+      "path": "build/learning-layout-suite.log",
+      "reason": "Owned benchmark validation log; compact published evidence retained before retirement"
+    }
+  ]
 }
