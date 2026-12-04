@@ -34,9 +34,32 @@ The distribution fixture includes a separate eligible GPU control; CPU-host
 codec execution is not device codec coverage. Larger-domain tests and the full
 GPU check remain acceptance work where not yet executed.
 
-The constructor experiment in the distribution's `bench/four-expansions` scores
-whole generated modules and sidecars, startup, warm calls and reported RSS. It
-finds useful large regular cells and adverse small/opaque cells. These prototypes
-are not yet automatic alternatives for an unchanged module. A source-bound exact
-literal-image consumer, compatible offline context and measured adoption gate
-remain required. No new default is enabled by this module.
+The distribution's `bench/four-expansions` measures complete unchanged modules,
+all provider modules and metadata, startup, warm calls and reported RSS. Complete
+finite checks bind each proposed generator to its actual checked literal site;
+shared generator code still creates a fresh owned List on every evaluation.
+
+For an explicit shipping-size objective, run:
+
+```sh
+PYTHONPATH=planner:knowledge python3 -m ink_planner.data_image_selection \
+  --compiler target/release/ink --source assets.ink \
+  --library knowledge/libraries/procedural_words.ink \
+  --objective gzip-9 --output build/assets-size
+```
+
+This bounded offline search builds ordinary JavaScript and at most 32 proposed
+packets through the compiler. It selects a strict improvement in complete raw
+bytes or the sum of independently gzip-9 encoded files. Main module, every
+provider and every metadata sidecar are priced. A tie, missing candidate cost or
+failed optional candidate retains the ordinary baseline. The original source and
+public interface remain unchanged. The `bundle` directory contains exact copied
+emitted bytes; `selection.json`, replay packets/generators and unselected builds
+remain outside that shipping bundle. The receipt binds compiler/source/library
+identities and every selected filename/content/objective byte count.
+
+This is a size objective only. Build/discovery times are recorded as single
+observations; startup, execution latency, heap and RSS are unpriced by this
+selector. Smaller bytes do not authorize a faster-execution claim. Complete
+finite source checking also does not prove the emitter or JavaScript engine.
+No runtime probe, learning rule or production default is introduced.

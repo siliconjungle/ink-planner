@@ -96,3 +96,38 @@ The distribution's `bench/four-expansions/execution_probe.py` connects this path
 to real separate-library and whole-source CPU controls, cold builds, exact
 complete results and fresh held-out processes. This initial consumer does not
 export device-resident allocation events or price GPU transfers/dispatch.
+
+## Actual logical WebGPU buffer lifetimes
+
+Compute hosts accept the explicit `profileAllocations: true` option. The engine's
+`allocationTrace()` returns detached bounded data after requested execution;
+ordinary execution leaves tracing disabled. Actual buffer creation/destruction,
+staging and scratch use unique private numeric identities. Binding aliases do
+not create allocations. Concurrent resident owners remain distinct. Device
+objects and source/host values never appear in the trace. The trace is limited to
+256 allocations and 512 events; overflow invalidates profiling while execution
+and cleanup continue normally. Read the final trace after closing the engine.
+
+`runtime/hosts/device-execution-lifecycle.mjs` provides an opt-in region recorder
+using the same host monotonic clock. It executes every supplied body once,
+rejects failed/overlapping acquisition, requires a complete valid closed trace,
+and splits actual elapsed intervals at allocation/destruction events. Explicit
+`engine.setAllocationRegion(id)` attribution at each measured body keeps equal
+clock ticks at region boundaries unambiguous. The recorder rejects missing or
+incorrect attribution rather than guessing a lifetime context. It prices
+all setup/compute/output/teardown regions and gaps; source checking/compilation
+can be excluded only with an explicit prepared boundary. Temporary lifetimes
+retain their real order, rather than all being charged as simultaneous peak
+allocations. The resulting existing recording schema imports through
+`execution_recordings.import_recordings` and uses the existing offline guard.
+
+These are logical live WebGPU buffer bytes, not actual physical device residency:
+WebGPU may defer reclamation and shader/driver allocations are opaque. Private
+host heap stays null and process RSS stays separate. A device-allocation budget
+therefore constrains declared logical buffers only. Host-clock region times also
+include synchronization and transfer work; they are not GPU timestamp queries.
+No tracing API selects a backend, runs an extra invocation, invents missing costs
+or supplies source equalities. The real-browser acquisition in the distribution's
+`bench/four-expansions/device_lifecycle_probe.mjs` explicitly compares CPU,
+resident-device and host-materialized-per-iteration strategies on complete exact
+outputs, then evaluates choices on held-out inputs.
