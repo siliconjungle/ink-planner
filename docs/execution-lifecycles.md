@@ -1,0 +1,65 @@
+# Physical execution lifecycles
+
+The existing representation/compiled-plan selector accepts an opt-in schema-2
+profile with kind `ink-execution-lifecycle-v1`. This extends its measured phase
+ranking; it is not another proof checker, runtime probe or semantic cost model.
+The selected artifact still passes the ordinary source/plan/bridge checks.
+
+Each `variants` key is the existing exact measurement identity. A variant contains
+`resources` and ordered `steps`. Physical allocation IDs are shared by every use
+of a resident buffer. A use is not an allocation or an upload. Transfers are
+explicit steps; a host-only step cannot consume a device allocation directly.
+All allocations must be released, and allocation identities cannot be recycled
+to conceal overlapping lifetimes.
+
+The top-level keys are exactly `schema`, `kind`, `preparation`, `variants` and
+`buffer_limits`. Preparation is `cold` or `prepared`. Required boundary roles are
+`check`, `compile`, `setup`, `compute`, `output` and `teardown`. Additional roles
+are `convert`, `transfer`, `dispatch` and `release`. In a prepared boundary,
+checking/compilation may have explicit zero counts; missing roles are not zero.
+This declaration does not authenticate a cached program or discharge its proofs.
+
+Each step has exactly `id`, `role`, `domain`, `phase`, `count`, `uses`, `allocate`
+and `release`. Domains are `host` and `device`. Resource descriptors have exactly
+`domain` and `bytes`; unknown bytes use JSON null. IDs and unbound phase names
+are ASCII identifiers (`A-Za-z0-9:_-.`). A bound phase must fit 128 characters,
+leaving 63 characters for its unbound name. Steps may repeat up to 1e9 times.
+Repeated steps can allocate only private temporaries released in the same step;
+persistent inputs/destinations are allocated once and reused explicitly.
+
+`ink_planner.execution_lifecycle.expand(profile, plans, baseline)` returns phase
+frequency maps and a disclosure receipt. Limits are 32 variants, 512 steps and
+256 allocation IDs per variant, and 4,096 distinct bound phases. CLI input-byte
+limits apply in addition. Unknown fields, leaked/reused allocations, unavailable
+inputs and unsupported cross-domain uses reject the profile.
+
+Every measured phase is prefixed by SHA256 of the complete canonical physical
+schedule and preparation boundary. Acquisition publishes ordinary immutable
+observations with `phase_workload(workload, bound_phase)`. A changed count,
+lifetime, allocation size or preparation boundary therefore needs new compatible
+observations. The hash associates measurements; it grants no equality or
+correctness authority. Candidate frequencies can differ: for example, one
+resident upload can serve many dispatches while another strategy uploads per
+call. Stage contexts have distinct phase IDs, so unrelated costs are not pooled
+under a convenient kernel name.
+
+The existing selector sums the measured complete phase costs with each
+candidate's own frequencies. It retains the baseline when a required phase is
+missing. Schema 2 always applies the existing empirical sample-extrema guard and
+requires at least three samples per required phase; this is conservative observed
+evidence, not confidence or extrapolation. Migration phases additionally bind
+both schedules and the checked bridge phase using `migration_phase`.
+
+Buffer peaks include allocations before a step's releases. Repeated uses of one
+owner do not add bytes; distinct overlapping allocations do. Optional
+`buffer_limits` constrain the declared physical host/device transport buffers.
+Unknown sizes cannot meet those limits. These counts exclude allocator overhead,
+host object representations and process RSS. They must not be presented as total
+memory measurements. The selector's measured `memory_limit` constraint remains
+separate, and timings remain scoped to their acquisition boundary.
+
+Parallel work must be acquired as a complete measured execution region, including
+its actual overlap. Adding isolated kernel times does not measure a parallel
+critical path. Schedule export from runtime, complete-history acquisition,
+held-out decisions and workload benchmarks remain required integration work.
+The policy tests alone establish no speedup and enable no new default choice.

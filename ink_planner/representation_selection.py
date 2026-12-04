@@ -16,13 +16,25 @@ def phase_workload(workload,phase):
 def rank(store,program,plans,target,workload,counts,baseline,migration_count=0,memory_limit=None,migration_phases=None,*,minimum_gain_ppm=0,sample_guard=False):
     if type(minimum_gain_ppm) is not int or not 0<=minimum_gain_ppm<1_000_000 or type(sample_guard) is not bool:
         raise ValueError('invalid measured selection guard')
-    if not isinstance(counts,dict) or not 1<=len(counts)<=64 or any(not isinstance(k,str) or not (1<=len(k)<=128 and k.isascii() and all(c.isalnum() or c in ':_-.' for c in k)) or type(v) is not int or not 0<=v<=1_000_000_000 for k,v in counts.items()):
-        raise ValueError('invalid bounded lifecycle profile')
+    execution=None
+    if isinstance(counts,dict) and counts.get('kind')=='ink-execution-lifecycle-v1':
+        from .execution_lifecycle import expand
+        per_plan,execution=expand(counts,plans,baseline)
+        sample_guard=True
+    else:
+        if not isinstance(counts,dict) or not 1<=len(counts)<=64 or any(not isinstance(k,str) or not (1<=len(k)<=128 and k.isascii() and all(c.isalnum() or c in ':_-.' for c in k)) or type(v) is not int or not 0<=v<=1_000_000_000 for k,v in counts.items()):
+            raise ValueError('invalid bounded lifecycle profile')
+        required={p:n for p,n in counts.items() if n}
+        if not required:raise ValueError('lifecycle profile has no work')
+        per_plan={plan:dict(required) for plan in plans}
     if type(migration_count) is not int or not 0<=migration_count<=1_000_000:raise ValueError('invalid migration count')
     if memory_limit is not None and (type(memory_limit) is not int or memory_limit<0):raise ValueError('invalid memory limit')
-    required={p:n for p,n in counts.items() if n};phases=set(required)
-    if not required:raise ValueError('lifecycle profile has no work')
+    phases=set().union(*(set(weights)for weights in per_plan.values()))
     migration_phases=migration_phases or {}
+    if execution is not None and migration_count:
+        from .execution_lifecycle import migration_phase
+        migration_phases={p:migration_phase(execution,baseline,p,migration_phases.get(p,'migrate:'+baseline)) for p in plans if p!=baseline}
+        execution['migration_phases']=migration_phases
     if migration_count:phases.update(migration_phases.get(p,'migrate:'+baseline) for p in plans if p!=baseline)
     measured={p:{} for p in plans};evidence={p:[] for p in plans};ranges={p:{} for p in plans}
     for phase in sorted(phases):
@@ -38,9 +50,10 @@ def rank(store,program,plans,target,workload,counts,baseline,migration_count=0,m
             measured[plan][phase]=(median,max(peaks) if all(p is not None for p in peaks) else None)
             ranges[plan][phase]=(min(samples),max(samples),len(samples))
             evidence[plan].extend(hashlib.sha256(__import__('ink_knowledge').canonical(obj)).hexdigest() for obj in objects)
-    totals={};excluded={}
+    totals={};excluded=dict(execution['excluded']) if execution else {}
     for plan in plans:
-        weights=dict(required)
+        if plan in excluded:continue
+        weights=dict(per_plan[plan])
         if migration_count and plan!=baseline:weights[migration_phases.get(plan,'migrate:'+baseline)]=migration_count
         missing=[p for p in weights if p not in measured[plan]]
         if missing:excluded[plan]='missing phases: '+','.join(sorted(missing));continue
@@ -52,7 +65,7 @@ def rank(store,program,plans,target,workload,counts,baseline,migration_count=0,m
     selected=baseline;bounds={};guard_excluded={}
     if sample_guard:
         for plan in totals:
-            weights=dict(required)
+            weights=dict(per_plan[plan])
             if migration_count and plan!=baseline:weights[migration_phases.get(plan,'migrate:'+baseline)]=migration_count
             if any(ranges[plan][phase][2]<3 for phase in weights):
                 guard_excluded[plan]='insufficient timing samples';continue
@@ -69,6 +82,7 @@ def rank(store,program,plans,target,workload,counts,baseline,migration_count=0,m
     elif memory_limit is not None:
         raise ValueError('baseline cannot satisfy the measured memory constraint')
     result=dict(total_ns={p:str(n) for p,n in totals.items()},excluded=excluded,observations={p:sorted(set(ids)) for p,ids in evidence.items()},baseline_comparable=baseline in totals)
+    if execution is not None:result['execution_lifecycle']=execution
     if sample_guard:
         result['uncertainty_guard']=dict(minimum_gain_ppm=minimum_gain_ppm,estimates=bounds,excluded=guard_excluded,
             scope='Observed sample extrema over weighted lifecycle phases; conservative empirical guard, not statistical confidence or extrapolation')
