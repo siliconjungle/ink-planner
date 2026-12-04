@@ -19,7 +19,7 @@ def regenerate(recipe, maximum=MAX_WORDS):
     if not isinstance(recipe, list) or not 2 <= len(recipe) <= MAX_WORDS + 2 or any(type(x) is not int or not 0 <= x <= MASK for x in recipe):
         raise ValueError('procedural word recipe')
     tag, count = recipe[:2]
-    if type(maximum) is not int or not 0 <= maximum <= MAX_WORDS or count > maximum:
+    if type(maximum) is not int or not 0 <= maximum <= MASK or count > min(maximum, MAX_WORDS):
         raise ValueError('procedural word output budget')
     if tag == 0 and len(recipe) == count + 2:
         return recipe[2:]

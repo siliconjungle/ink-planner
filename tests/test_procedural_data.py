@@ -47,6 +47,8 @@ class ProceduralData(unittest.TestCase):
                        [0, 1, -1], [0, 1, 1 << 32]]:
             with self.subTest(recipe=recipe), self.assertRaises(ValueError): regenerate(recipe)
         with self.assertRaises(ValueError): regenerate([1, 10, 0, 1], maximum=9)
+        with self.assertRaises(ValueError): regenerate([1, 1048577, 0, 1], maximum=MASK)
+        self.assertEqual(regenerate([1, 1, 7, 1], maximum=MASK), [7])
 
 
 if __name__ == '__main__': unittest.main()
