@@ -58,7 +58,7 @@ with tempfile.TemporaryDirectory(prefix='ink-automatic-measurement-integration-'
         tolerance=1+policy()['maximum_phase_regression_percent']/100
         assert all(float(p['upper_bound'])<=tolerance for p in estimate['phases'].values()),estimate
 
-    assert shortlist['allocation']=='first admitted recipe ancestry before repeated family variants',shortlist
+    assert shortlist['allocation']=='first admitted recipe ancestry and changed original entry before repeated variants',shortlist
     assert set(shortlist['measured_families'])<=set(shortlist['admitted_families']),shortlist
     assert 'semantic-laws' in shortlist['measured_families'],shortlist
     if target=='javascript':
@@ -132,7 +132,7 @@ with tempfile.TemporaryDirectory(prefix='ink-automatic-measurement-integration-'
             normal_context=receipt['measurement_acquisition']['execution_context'],
             jitless_context=changed['measurement_acquisition']['execution_context'],
             proof_replay=True)
-        assert warm['diagnostics']['fresh_work']==dict(search=False,measurements=False,selected_replay_reported=True)
+        assert warm['diagnostics']['fresh_work']==dict(search=False,measurements=False,measurement_output_validation=False,selected_replay_reported=True)
         # Keep the source/key bindings but corrupt the proof-bearing packet.
         # Cache membership must not turn malformed proof data into authority.
         for file in (store.root/'compiled-cache').glob('*.json'):
