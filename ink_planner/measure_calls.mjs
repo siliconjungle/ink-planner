@@ -87,7 +87,8 @@ for(const a of artifacts){
  }catch(e){rejected.push({measurement:a.measurement,reason:String(e)});}
 }
 if(!lanes.some(l=>l.measurement===artifacts[0].measurement))throw Error('baseline failed independent validation');
-for(const [phase,calls] of Object.entries(phases)){
+if(request.validation_only!==undefined&&typeof request.validation_only!=='boolean')throw Error('validation-only mode must be Boolean');
+if(!request.validation_only)for(const [phase,calls] of Object.entries(phases)){
  const invoke=l=>{for(const c of l.phases[phase])sink^=consume(l.prepared.get(c).invoke());};
  const counts=new Map(),samples=new Map();
  for(const l of shuffle([...lanes])){
@@ -113,4 +114,4 @@ if(!valid.has(artifacts[0].measurement))throw Error('baseline failed post-measur
 const peak_rss_bytes=process.resourceUsage().maxRSS*1024;
 if(!Number.isSafeInteger(peak_rss_bytes)||peak_rss_bytes<=0)throw Error('invalid host peak RSS observation');
 for(const row of rows)row.peak_rss_bytes=peak_rss_bytes;
-console.log(JSON.stringify({schema:1,node:process.version,input_fingerprints:[...input_fingerprints].sort(),rows:rows.filter(r=>valid.has(r.measurement)),rejected,module_load:lanes.map(l=>({measurement:l.measurement,module_load_ms:l.module_load_ms,validation_ms:l.validation_ms})),peak_rss_bytes,memory_scope:'Whole-process peak RSS including all candidates and adapter; conservative bound, not per-candidate heap attribution',sink}));
+console.log(JSON.stringify({schema:1,node:process.version,input_fingerprints:[...input_fingerprints].sort(),validated_measurements:[...valid].sort(),rows:rows.filter(r=>valid.has(r.measurement)),rejected,module_load:lanes.map(l=>({measurement:l.measurement,module_load_ms:l.module_load_ms,validation_ms:l.validation_ms})),peak_rss_bytes,memory_scope:'Whole-process peak RSS including all candidates and adapter; conservative bound, not per-candidate heap attribution',sink}));

@@ -38,7 +38,7 @@ def clone_knowledge(source, destination):
     the installed index. Its backup API also avoids copying a partial WAL state.
     """
     source, destination = Path(source).resolve(), Path(destination).resolve()
-    omitted = {'.git', 'build', 'compiled-cache', '__pycache__', 'store',
+    omitted = {'.git', 'build', 'compiled-cache', 'measurement-cache', '__pycache__', 'store',
                'index.sqlite', 'index.sqlite-wal', 'index.sqlite-shm'}
     def ignore(path, names):
         return set(names) & (omitted if Path(path) == source else {'__pycache__'})
@@ -296,7 +296,11 @@ def summarise(records, out):
             alternatives_with_knowledge=len(alternatives),
             rewrite_alternatives=sum(1 for ref in alternatives if ref['laws']),
             selected_alternative=bool(funnel.get('selected_alternative')), last_gate=funnel.get('last_gate'),
-            selection_reason=(receipt.get('selection') or {}).get('reason')))
+            selection_reason=(receipt.get('selection') or {}).get('reason'),
+            selection_gates=dict(Counter(c['gate'] for c in diagnostics.get('candidates', [])[1:])),
+            measurement_failure=(receipt.get('automatic_probe')or{}).get('reason'),
+            fresh_measurements=(diagnostics.get('fresh_work')or{}).get('measurements'),
+            timing_reused=((receipt.get('measurement_acquisition')or{}).get('timing_reuse')or{}).get('hit',False)))
     used = {ident: dict(kind=v['kind'], name=names.get(ident), programs=sorted(v['programs']))
             for ident, v in attribution.items()}
     ok = [p for p in programs if p.get('status') == 0]
@@ -340,14 +344,15 @@ def markdown(report, context):
              f"| Laws admitted (in 2+ programs) | {h['laws_admitted']} ({h['laws_admitted_in_multiple_programs']}) |",
              f"| Representations admitted | {h['representations_admitted']} |", '',
              '## Programs', '',
-             '| Program | Seconds | Stop | Matched | Admitted | Rejected | Unchecked | Rewrite alts | Last gate |',
-             '|---|---:|---|---:|---:|---:|---:|---:|---|']
+             '| Program | Seconds | Stop | Matched | Admitted | Rejected | Unchecked | Rewrite alts | Last gate | Selection reason |',
+             '|---|---:|---|---:|---:|---:|---:|---:|---|---|']
     for p in report['programs']:
         if p.get('status') != 0:
             lines.append(f"| {p['name']} | failed | | | | | | | {p.get('error','')[:60]} |"); continue
         s = p['semantic']
         lines.append(f"| {p['name']} | {p['seconds']:.0f} | {p['stop_reason']} | {s['matched']} | {s['admitted']} | "
-                     f"{s['rejected']} | {s['unchecked']} | {p['rewrite_alternatives']} | {p['last_gate']} |")
+                     f"{s['rejected']} | {s['unchecked']} | {p['rewrite_alternatives']} | {p['last_gate']} | "
+                     f"{str(p.get('selection_reason')or'').replace('|','/').replace(chr(10),' ')} |")
     lines += ['', '## Near misses', '', 'Checker rejection gates: ' +
               (', '.join(f"{k} {v}" for k, v in sorted(report['near_misses']['reasons'].items(), key=lambda kv: -kv[1])) or 'none'), '',
               '| Failed premise shape | Rejections | Programs |', '|---|---:|---|']

@@ -24,7 +24,7 @@ def key(planner,source,snapshot,options,usage_profiles,*,execution=None):
     execution=execution if execution is not None else execution_binding(planner,options)
     fields=['target','planning_effort','budget','state_limit','expansion_limit','time_seconds','memory_bytes','check_timeout',
             'proposal_timeout','recipe_workers','semantic_seconds','semantic_budget','semantic_rounds','candidate_limit',
-            'measure_timeout','reference_budget','measure_processes','minimum_measured_gain_ppm','measurement_mode','migration_count','memory_limit',
+            'measure_timeout','reference_budget','measure_processes','minimum_measured_gain_ppm','measurement_mode','measurement_cache','migration_count','memory_limit',
             'search_goal_memory_mb','search_goal_input_bytes']
     goal=getattr(planner,'search_goal',None)
     return identity(dict(schema=1,source=source,snapshot=snapshot,compiler=planner.compiler_hash,code=planner.code_hash,

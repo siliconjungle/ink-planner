@@ -820,8 +820,10 @@ def main():
     a.add_argument('--egraph-nodes',type=int,default=4000)
     a.add_argument('--modular-cache',type=Path,help='plan each function separately, reusing cached per-function chains as hints')
     a.add_argument('--modular-prefixes-only',action='store_true',help='stream only the checked selected prefix after each function; requires --modular-cache')
+    a.add_argument('--modular-independent-alternatives',action='store_true',help='also replay each later query choice against original source, within the same shared budget')
     args = a.parse_args()
     if args.modular_prefixes_only and not args.modular_cache:a.error('--modular-prefixes-only requires --modular-cache')
+    if args.modular_independent_alternatives and not(args.modular_cache and args.alternatives):a.error('--modular-independent-alternatives requires --modular-cache and --alternatives')
     def write_diagnostics(value):
         if args.diagnostics:
             args.diagnostics.parent.mkdir(parents=True,exist_ok=True)
@@ -855,7 +857,8 @@ def main():
     if args.discovery_accelerator:
         from ink_knowledge.discovery_accelerator import enable
         enable(store)
-    search_options={**(search_options or {}),'engine':dict(width=args.width,strategy=args.strategy,memory_bytes=args.memory_bytes,time_seconds=args.time_seconds)}
+    search_options={**(search_options or {}),'engine':dict(width=args.width,strategy=args.strategy,memory_bytes=args.memory_bytes,time_seconds=args.time_seconds,
+        modular_prefixes_only=args.modular_prefixes_only,modular_independent_alternatives=args.modular_independent_alternatives)}
     cache_key=None
     source_snapshot=store.snapshot
     if args.cache_dir and not args.alternatives and not args.properties:
@@ -1022,6 +1025,7 @@ def main():
                 applications, receipt = modular_plan(subject, catalogue, check, modular_search, core_program, args.modular_cache, context,
                     budget=budget, time_seconds=time_seconds, operation_costs=operation_costs, rounds=args.rounds,
                     prefixes_only=args.modular_prefixes_only, core_program=core_program, width=args.width, memory_bytes=args.memory_bytes, strategy=args.strategy,
+                    independent_alternatives=args.modular_independent_alternatives,
                     near_misses=near_misses, reason=lambda:checker.last_error, refresh=refresh, alternatives=alternatives)
                 from ink_planner.semantic_search import cost as structural
                 def module_score(bodies):

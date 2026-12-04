@@ -440,6 +440,7 @@ def main():
     p.add_argument('--measure-processes',type=int,default=3,help='fresh offline timing processes, sharing the measurement time budget')
     p.add_argument('--measurement-mode',choices=['auto','off'],default='auto',help='automatically acquire bounded pure typed probes when no workload evidence exists')
     p.add_argument('--cache',choices=['auto','off'],default='auto',help='reuse same-epoch bounded plans with fresh proof replay')
+    p.add_argument('--measurement-cache',choices=['auto','off'],help='reuse exact compatible paired timing cohorts after fresh validation; defaults to --cache')
     p.add_argument('--work-workload',type=Path,help='reference-interpreter work of each candidate on these calls (deterministic, no timing)')
     p.add_argument('--work-model',type=Path,help='held-out-validated work model; selects by reference work when no comparable timings exist')
     p.add_argument('--keep-candidates',type=Path,help='write every admitted candidate package to this directory')
@@ -452,6 +453,7 @@ def main():
     p.add_argument('--search-goal-input-bytes',type=int,default=4_000_000);p.add_argument('--search-goal-node',default='node')
     p.add_argument('--migration-count',type=int,default=0);p.add_argument('--memory-limit',type=int)
     args=effort_options(p.parse_args())
+    if args.measurement_cache is None:args.measurement_cache=args.cache
     if bool(args.search_goal)!=bool(args.search_goal_context):p.error('search goal needs both source and context')
     if (args.search_goal_core or args.search_goal_context_wire)and not args.search_goal:p.error('search goal format flags need --search-goal')
     if not 0<=args.search_goal_revision<=9_007_199_254_740_991:p.error('bounded search goal revision required')
@@ -557,13 +559,14 @@ def main():
             from .measured_selection import shortlist,proposal_families
             controls=policy() if automatic_probe is not None else None;checked_states=[s for _,s in states.values()]
             families=proposal_families([fingerprint(s) for s in checked_states],receipt['edges'])
-            indices=shortlist(checked_states,planner.structural_priority,controls['candidates'],families) if controls else list(range(len(packages)))
+            entries=[phase[5:] for phase in planner.default_frequencies if phase.startswith('call:')]
+            indices=shortlist(checked_states,planner.structural_priority,controls['candidates'],families,entries) if controls else list(range(len(packages)))
             try:
                 target,workload,profile,acquisition=acquire(planner,store,[packages[i]for i in indices],[checked_states[i]for i in indices],[measurements[i]for i in indices],args.measure_workload,controls,automatic_inputs=automatic_probe is not None)
                 acquisition['shortlist']=dict(measured_indices=indices,admitted=len(packages),limit=controls['candidates'] if controls else len(packages),
                     measured_families=sorted(set().union(*(families[i] for i in indices))),
                     admitted_families=sorted(set().union(*families)),
-                    allocation='first admitted recipe ancestry before repeated family variants' if controls else 'all admitted candidates',
+                    allocation='first admitted recipe ancestry and changed original entry before repeated variants' if controls else 'all admitted candidates',
                     unmeasured_reason='bounded automatic measurement candidate budget')
             except (ValueError,OSError,subprocess.TimeoutExpired)as error:
                 if automatic_probe is None:raise

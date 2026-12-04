@@ -171,22 +171,44 @@ def acquire(planner,store,packages,states,measurements,path,controls=None,*,disj
             artifacts.append(observed)
         except (ValueError,OSError,subprocess.TimeoutExpired)as error:rejected.append(dict(measurement=measurement,reason=str(error)[-2000:]))
     if not artifacts or artifacts[0]['measurement']!=measurements[0]:raise ValueError('baseline could not be measured: '+json.dumps(rejected)[-4000:])
-    native_build=None
+    native_build=None;timing_reuse=dict(hit=False,enabled=False)
+    cohort=None
     if planner.options.target=='javascript':
         from .value_transfer import transfer
         transport=[dict(a,reference_phases=transfer(a['reference_phases']))if 'reference_phases'in a else a for a in artifacts]
-        request=directory/'measure-calls.json';request.write_text(json.dumps(dict(artifacts=transport,phases=transfer(phases),measurement=controls,exact_transfer=True),allow_nan=False))
+        payload_base=dict(artifacts=transport,phases=transfer(phases),measurement=controls,exact_transfer=True)
+        request=directory/'measure-calls.json'
         processes=controls['processes'] if controls else getattr(planner.options,'measure_processes',3)
         if type(processes) is not int or not 1<=processes<=8:raise ValueError('measurement process count')
-        reports=[]
-        for process in range(processes):
-            payload=json.loads(request.read_text());payload['process_index']=process
-            request.write_text(json.dumps(payload,allow_nan=False))
+        from . import measurement_cache
+        enabled=(getattr(planner.options,'measurement_cache','auto')=='auto'
+                 and getattr(planner.options,'memory_limit',None)is None
+                 and not getattr(planner.options,'migration_count',0))
+        timing_reuse['enabled']=enabled
+        if enabled:
+            cohort=measurement_cache.binding(packages[0]['input_core_sha256'],target,artifacts,phases,controls,processes,spec['workload'])
+        cached=measurement_cache.load(store.root,cohort,artifacts)if enabled else None
+        report=None
+        if cached is not None:
+            historical,reuse=cached
+            request.write_text(json.dumps(dict(payload_base,validation_only=True),allow_nan=False))
             result=subprocess.run(node_command(planner.options,RUNNER,request),capture_output=True,text=True,timeout=remaining())
-            if result.returncode:raise ValueError('offline measurement failed: '+result.stderr[-2000:])
-            reports.append(json.loads(result.stdout))
-        from .process_measurements import combine
-        report=combine(reports,artifacts,fingerprints=True)
+            if result.returncode==0:
+                validation=json.loads(result.stdout)
+                if (not validation.get('rejected')
+                        and set(validation.get('validated_measurements',[]))=={a['measurement']for a in artifacts}
+                        and validation.get('input_fingerprints')==historical['input_fingerprints']):
+                    report=historical;timing_reuse=dict(reuse,enabled=True,fresh_validation=validation)
+            if report is None:timing_reuse['declined']='fresh complete output validation did not accept the cached cohort'
+        if report is None:
+            reports=[]
+            for process in range(processes):
+                request.write_text(json.dumps(dict(payload_base,process_index=process),allow_nan=False))
+                result=subprocess.run(node_command(planner.options,RUNNER,request),capture_output=True,text=True,timeout=remaining())
+                if result.returncode:raise ValueError('offline measurement failed: '+result.stderr[-2000:])
+                reports.append(json.loads(result.stdout))
+            from .process_measurements import combine
+            report=combine(reports,artifacts,fingerprints=True)
     else:
         from .native_measurements import measure
         report,native_build=measure(planner,artifacts,phases,controls,deadline)
@@ -207,5 +229,7 @@ def acquire(planner,store,packages,states,measurements,path,controls=None,*,disj
         obj=dict(schema=1,program=packages[0]['input_core_sha256'],entries=[],plan=row['measurement'],target=target,workload=phase_workload(workload,row['phase']),metrics=dict(complete_call_ns=row['complete_call_ns'],peak_bytes=peak))
         observations.append(store.observe(obj));accepted.add(row['measurement'])
     if measurements[0] not in accepted:raise ValueError('baseline failed measurement validation')
+    if cohort is not None and not timing_reuse['hit']:
+        timing_reuse['stored']=measurement_cache.save(store.root,cohort,artifacts,report)
     memory_scope='conservative whole-process peak RSS including all candidates and adapter; not per-candidate heap'
-    return target,workload,spec['profile'],dict(schema=1,adapter=target['bridge'],execution_context=execution,workload_sha256=digest,reference_seconds=reference_seconds,reference_budget=reference_budget,acquisition_seconds=str(time.monotonic()-acquisition_started),observations=observations,validated_measurements=sorted(accepted),artifacts=artifacts,native_build=native_build,rejected=rejected+report['rejected'],acquisition=report,**({'input_validation':input_validation}if automatic_inputs else {}),scope='Offline selection inputs; average whole call and full result consumption; separate setup; '+memory_scope+'; no runtime probes')
+    return target,workload,spec['profile'],dict(schema=1,adapter=target['bridge'],execution_context=execution,workload_sha256=digest,reference_seconds=reference_seconds,reference_budget=reference_budget,acquisition_seconds=str(time.monotonic()-acquisition_started),observations=observations,validated_measurements=sorted(accepted),artifacts=artifacts,native_build=native_build,timing_reuse=timing_reuse,rejected=rejected+report['rejected'],acquisition=report,**({'input_validation':input_validation}if automatic_inputs else {}),scope='Offline selection inputs; average whole call and full result consumption; separate setup; '+memory_scope+'; no runtime probes')

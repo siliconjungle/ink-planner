@@ -149,6 +149,39 @@ class ModularPlanning(unittest.TestCase):
             self.assertGreater(r['rejected'],0)
             self.assertTrue(all(a in accepted for a in delivered))
 
+    def test_later_query_choices_replay_independently_under_the_shared_budget(self):
+        subject,catalogue,program=self.fixture(3)
+        for reject_standalone in [False,True]:
+            with self.subTest(reject=reject_standalone),tempfile.TemporaryDirectory()as tmp:
+                calls=[];accepted=[];delivered=[]
+                def check(chain):
+                    calls.append(copy.deepcopy(chain))
+                    ok=not(reject_standalone and len(chain)==1 and chain[0]['function']!='f0')
+                    if ok:accepted.append(copy.deepcopy(chain))
+                    return ok
+                apps,r=plan(subject,catalogue,check,search,program,tmp,{},budget=16,
+                    alternatives=delivered,prefixes_only=True,independent_alternatives=True)
+                self.assertEqual(r['attempts'],len(calls));self.assertLessEqual(len(calls),16)
+                self.assertTrue(all(chain in accepted for chain in delivered))
+                standalone={a[0]['function']for a in delivered if len(a)==1}
+                self.assertEqual(standalone,{'f0'}if reject_standalone else{'f0','f1','f2'})
+                self.assertEqual({a['function']for a in apps},{'f0','f1','f2'})
+                self.assertEqual(delivered[-1],apps)
+        with tempfile.TemporaryDirectory()as tmp:
+            calls=[];delivered=[]
+            def check(chain):calls.append(chain);return True
+            _,r=plan(subject,catalogue,check,search,program,tmp,{},budget=2,
+                alternatives=delivered,prefixes_only=True,independent_alternatives=True)
+            self.assertEqual(len(calls),2);self.assertEqual(r['attempts'],2)
+            self.assertTrue(all(a in calls for a in delivered))
+        with tempfile.TemporaryDirectory()as tmp:
+            delivered=[];calls=[]
+            def check(chain):calls.append(chain);return True
+            _,r=plan(subject,catalogue,check,search,program,tmp,{},budget=5,
+                alternatives=delivered,prefixes_only=True,independent_alternatives=True)
+            self.assertEqual(r['attempts'],5);self.assertEqual(len(calls),5)
+            self.assertIn('f2',{a[0]['function']for a in delivered if len(a)==1})
+
     def test_schema2_search_keeps_helper_context(self):
         subject,catalogue,program=self.fixture(2)
         x=var(value('U32'),'x')
@@ -230,6 +263,22 @@ class ModularPlanning(unittest.TestCase):
                 for name in ['first','second']:
                     result=subprocess.run([str(compiler),'run',str(core),name,str(values),'--core','--selection',str(d/'selection.json')],capture_output=True,text=True)
                     self.assertEqual(result.returncode,0,result.stderr);self.assertEqual(json.loads(result.stdout),4294967295)
+            result=subprocess.run(command+['--modular-independent-alternatives'],capture_output=True,text=True,timeout=60)
+            self.assertEqual(result.returncode,0,result.stderr)
+            receipt=json.loads(result.stdout)
+            self.assertLessEqual(receipt['attempts'],16)
+            self.assertTrue(receipt['modular']['independent_alternatives'])
+            alternatives=[json.loads(line)for line in (d/'alternatives.jsonl').read_text().splitlines()]
+            self.assertEqual({tuple(sorted({a['function']for a in p['applications']}))for p in alternatives},
+                             {('first',),('second',),('first','second')})
+            for package in alternatives:
+                path=d/'independent.json';path.write_text(json.dumps(package))
+                checked=subprocess.run([str(compiler),'check-selection',str(core),str(path)],capture_output=True,text=True)
+                self.assertEqual(checked.returncode,0,checked.stderr)
+                for name in ['first','second']:
+                    observed=subprocess.run([str(compiler),'run',str(core),name,str(values),'--core','--selection',str(path)],capture_output=True,text=True)
+                    self.assertEqual(observed.returncode,0,observed.stderr)
+                    self.assertEqual(json.loads(observed.stdout),4294967295)
 
 
 if __name__=='__main__':unittest.main()

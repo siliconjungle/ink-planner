@@ -16,7 +16,8 @@ def exclusion_gate(reason):
     text = str(reason).lower()
     if 'memory' in text:
         return 'memory_evidence'
-    if any(word in text for word in ('uncertainty', 'minimum', 'gain guard', 'no measured improvement')):
+    if any(word in text for word in ('uncertainty', 'minimum', 'gain guard', 'no measured improvement',
+                                    'regression', 'upper cost bound')):
         return 'profitability'
     if any(word in text for word in ('missing', 'unmeasured', 'comparable', 'phase')):
         return 'measurement_evidence'
@@ -168,7 +169,9 @@ def diagnose(receipt, expected=()):
     return dict(schema=1, semantics='ink-planning-diagnostics-v1',
                 scope='Recorded gates only; no proof authority, no exhaustive applicability claim, no profitability claim on unseen inputs',
                 provenance='historical cached search and costs; selected replay reported separately' if cached else 'recorded planning invocation',
-                fresh_work=dict(search=not cached and 'attempts' in receipt, measurements=bool(acquisition) and not cached,
+                fresh_work=dict(search=not cached and 'attempts' in receipt,
+                                measurements=bool(acquisition) and not cached and not (acquisition.get('timing_reuse')or{}).get('hit'),
+                                measurement_output_validation=bool(acquisition) and not cached,
                                 selected_replay_reported=receipt.get('status')=='checked'),
                 binding={k: receipt.get(k) for k in ('source', 'compiler_sha256', 'producer_sha256', 'source_snapshot', 'selected')},
                 search=dict(stop_reason=stop, exhausted=stop not in ('fixed-point', 'unknown'),

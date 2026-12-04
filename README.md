@@ -294,6 +294,15 @@ selected chain and target before emission. Historical search/measurement costs
 are marked separately in diagnostics. `--cache off` requests fresh planning.
 The distribution forwards this as `--planning-cache off`.
 
+Complete paired JavaScript timing cohorts may also survive a new search or proof
+route when source, emitted artifacts, calls, ABI and execution context match.
+Reference calls, emission and complete output validation still run afresh;
+historical timings are never counted as new timing processes. `--cache off`
+disables both caches unless `--measurement-cache auto` explicitly requests timing
+reuse. Native/state-history acquisitions and memory-constrained runs remain fresh.
+See the distribution's `docs/reusable-planning-evidence.md` for bounds, independent
+query alternatives and the corrected profitability diagnostics.
+
 Both compiled-plan and semantic-search caches are optional hints. Storage or
 eviction failures warn and retain the already checked, published output.
 Writes replace cache entries atomically and attempt to remove partial temporary

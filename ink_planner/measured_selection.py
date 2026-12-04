@@ -17,7 +17,7 @@ def proposal_families(states,edges):
         families[edge['target']]=families[edge['source']]|({recipe} if recipe else set())
     return [families.get(state,frozenset()) for state in states]
 
-def shortlist(states,priority,limit,families=None):
+def shortlist(states,priority,limit,families=None,entries=()):
     """Preserve source diversity before filling physical variants of one source.
 
     Properties remain in search states and their proof packets. They do not by
@@ -29,7 +29,7 @@ def shortlist(states,priority,limit,families=None):
     seen=set();groups={};baseline=states[0]['source']
     for i,state in enumerate(states):
         if not state.get('capability',{}).get('emittable',True):continue
-        operational={k:state.get(k)for k in ['source','representation','definition_choices','physical','maintained','protocol','route','resources']}
+        operational={k:state.get(k)for k in ['source','representation','definition_choices','physical','maintained','relations','protocol','route','resources']}
         key=identity(operational)
         if key in seen:continue
         seen.add(key);groups.setdefault(state['source'],[]).append(i)
@@ -39,12 +39,28 @@ def shortlist(states,priority,limit,families=None):
     rest=sorted((i for values in groups.values()for i in values[1:]if i!=0),key=lambda i:(priority(states[i]),i))
     order.extend(first);order.extend(rest)
     order=list(dict.fromkeys(order))
-    if families is None:return order[:limit]
+    if families is None and not entries:return order[:limit]
+    if families is None:families=[frozenset() for _ in states]
     if len(families)!=len(states):raise ValueError('candidate family count mismatch')
     chosen=[0];covered=set(families[0])
+    # Function-body differences allocate measurement opportunities only. They
+    # grant no semantic fact and every candidate still replays its whole plan.
+    baseline_functions=states[0].get('core',{}).get('program',{}).get('functions',[])
+    original={f['name']:f for f in baseline_functions}if len(baseline_functions)<=512 else {}
+    entries=set(entries)&original.keys();queried=set()
+    opportunity_visits=0
+    def changed(i):
+        nonlocal opportunity_visits
+        if not entries or opportunity_visits>=128:return set()
+        opportunity_visits+=1
+        functions=states[i].get('core',{}).get('program',{}).get('functions',[])
+        if len(functions)>512:return set()
+        return {f['name']for f in functions if f['name']in entries and f!=original[f['name']]}
     for i in order[1:]:
-        if set(families[i])-covered:
-            chosen.append(i);covered.update(families[i])
+        if len(chosen)>=limit:break
+        targets=changed(i)
+        if set(families[i])-covered or targets-queried:
+            chosen.append(i);covered.update(families[i]);queried.update(targets)
     return list(dict.fromkeys(chosen+order))[:limit]
 
 def choose(report,profile,baseline,policy,setup_ns=None):

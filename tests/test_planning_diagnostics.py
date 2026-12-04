@@ -25,6 +25,14 @@ class PlanningDiagnostics(unittest.TestCase):
         value['selection']['uncertainty_guard'] = dict(excluded={'d': 'paired uncertainty or minimum lifecycle gain guard'})
         self.assertEqual(diagnose(value)['candidates'][3]['gate'], 'profitability')
 
+    def test_measured_phase_regressions_are_not_missing_evidence(self):
+        for reason in ['demonstrated complete-call regression in measured phase',
+                       'phase upper cost bound exceeds tolerated regression']:
+            with self.subTest(reason=reason):
+                value = receipt()
+                value['selection']['uncertainty_guard'] = dict(excluded={'d': reason})
+                self.assertEqual(diagnose(value)['candidates'][3]['gate'], 'profitability')
+
     def test_capability_decline_is_not_missing_measurement(self):
         value = receipt()
         value['candidates'][2]['capability'] = dict(emittable=False, reason='GPU instruction unsupported')
@@ -93,6 +101,13 @@ class PlanningDiagnostics(unittest.TestCase):
         self.assertFalse(result['fresh_work']['measurements'])
         self.assertTrue(result['fresh_work']['selected_replay_reported'])
         self.assertIn('historical cached',result['provenance'])
+
+    def test_timing_reuse_reports_fresh_validation_separately(self):
+        value=receipt()
+        value['measurement_acquisition']['timing_reuse']=dict(hit=True)
+        result=diagnose(value)
+        self.assertFalse(result['fresh_work']['measurements'])
+        self.assertTrue(result['fresh_work']['measurement_output_validation'])
 
 
 if __name__ == '__main__':

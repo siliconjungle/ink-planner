@@ -129,12 +129,26 @@ class CandidateIdentity(unittest.TestCase):
         self.assertEqual(proposal_families(['base','a','b','unreached'],edges),[set(),{'rewrite'},{'rewrite','layout'},set()])
         self.assertEqual(proposal_families([],edges),[])
 
+    def test_query_entries_get_opportunities_before_repeated_variants(self):
+        from ink_planner.measured_selection import shortlist
+        fn=lambda name,value:dict(name=name,body={'Num':value})
+        def state(key,values):
+            return dict(source=key,core=dict(program=dict(functions=[fn(n,v)for n,v in zip('abc',values)])))
+        states=[state('base',[0,0,0]),state('a1',[1,0,0]),state('a2',[2,0,0]),
+                state('a3',[3,0,0]),state('b',[0,1,0]),state('bc',[0,1,1])]
+        families=[set(),*([{'same-recipe'}]*5)]
+        self.assertEqual(shortlist(states,lambda _:0,4,families),[0,1,2,3])
+        self.assertEqual(shortlist(states,lambda _:0,4,families,entries=['a','b','c']),[0,1,4,5])
+        self.assertEqual(shortlist(states,lambda _:0,2,families,entries=['a','b','c']),[0,1])
+
     def test_maintained_and_protocol_implementations_are_not_discarded_as_baseline(self):
         from ink_planner.measured_selection import shortlist
         states=[dict(source='same'),dict(source='same',maintained={'package_sha256':'sum'}),
                 dict(source='same',maintained={'package_sha256':'parity'}),
                 dict(source='same',protocol={'direct_reads':['query']}),
-                dict(source='same',properties=[{'facts':['proof-only']}])]
-        self.assertEqual(shortlist(states,lambda _:0,8),[0,1,2,3])
+                dict(source='same',properties=[{'facts':['proof-only']}]),
+                dict(source='same',relations={'package_sha256':'left-index'}),
+                dict(source='same',relations={'package_sha256':'right-index'})]
+        self.assertEqual(shortlist(states,lambda _:0,8),[0,1,2,3,5,6])
         states.append(dict(source='same',maintained={'package_sha256':'sum'}))
-        self.assertEqual(shortlist(states,lambda _:0,8),[0,1,2,3])
+        self.assertEqual(shortlist(states,lambda _:0,8),[0,1,2,3,5,6])

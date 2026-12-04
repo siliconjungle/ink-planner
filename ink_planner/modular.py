@@ -99,6 +99,7 @@ def plan(subject, catalogue, check, search, program, cache_dir, context, **optio
     rows, combined, check_rows = [], [], []
     alternatives = options.pop('alternatives', None)
     prefixes_only = options.pop('prefixes_only', False)
+    independent_alternatives = options.pop('independent_alternatives', False)
     refresh = options.pop('refresh', None)
     bodies = dict(subject['functions'])
 
@@ -143,6 +144,10 @@ def plan(subject, catalogue, check, search, program, cache_dir, context, **optio
                 # when the caller gave zero. Unused work flows to later functions.
                 quota = (total_budget - attempts + len(names) - index - 1) // (len(names) - index)
                 duration = max(0, deadline - time.monotonic()) / (len(names) - index)
+                if independent_alternatives and alternatives is not None and combined and quota>1:
+                    # Reserve replay work before a later search can consume the
+                    # final check. Unused quota still flows to later functions.
+                    quota-=1;duration*=0.9
                 sub = dict(subject, functions={name: subject['functions'][name]})
                 class Alternatives:
                     def append(self, chain):
@@ -178,6 +183,16 @@ def plan(subject, catalogue, check, search, program, cache_dir, context, **optio
                     save(cache_dir, fingerprint, raw)
                 except OSError:
                     pass  # A disposable cache write cannot discard checked work.
+        # A good later query must not require adopting earlier query choices.
+        # Removing a prefix is merely a proposal: helpers and definition contexts
+        # can depend on it, so replay the standalone chain against original source.
+        # This spends the same global budget/deadline and retains ordinary prefixes
+        # when replay rejects or no work remains.
+        row['independent_alternative']=False
+        if independent_alternatives and alternatives is not None and combined and applications:
+            if checked(applications):
+                alternatives.append(list(applications))
+                row['independent_alternative']=True
         row.update(steps=len(applications), attempts=attempts-started_attempts)
         rows.append(row)
         combined += applications
@@ -195,7 +210,8 @@ def plan(subject, catalogue, check, search, program, cache_dir, context, **optio
     receipt = dict(attempts=attempts, rejected=rejected, generated_proposals=generated,
                    exhausted=attempts >= total_budget, check_rows=check_rows, estimate='structural; not measured runtime',
                    memo=dict(rounds=rounds, timed_out=timed_out or search_timed_out, memory_exhausted=memory_exhausted),
-                   modular=dict(prefixes_only=prefixes_only, functions=rows, hits=sum(r['cache']=='hit' for r in rows),
+                   modular=dict(prefixes_only=prefixes_only, independent_alternatives=independent_alternatives,
+                                functions=rows, hits=sum(r['cache']=='hit' for r in rows),
                                 misses=sum(r['cache']=='miss' for r in rows),
                                 replanned=any(r['cache_rejected'] for r in rows),
                                 scope='Every cache replay and search extension checks the complete accepted prefix; one global check budget and deadline'))

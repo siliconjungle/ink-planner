@@ -4,6 +4,61 @@ from types import SimpleNamespace
 from ink_knowledge import Store
 from ink_planner.offline_measurements import read_workload,independent_workloads,acquire,validated,reference_receipt,RUNNER
 class OfflineMeasurements(unittest.TestCase):
+    def test_reused_timings_require_fresh_oracles_emission_and_complete_outputs(self):
+        from ink_planner.compiled_planning import code_fingerprint
+        from ink_knowledge.selection_probes import policy
+        with tempfile.TemporaryDirectory()as tmp:
+            root=Path(tmp);store=Store.publish(root/'knowledge',[])
+            compiler=root/'compiler';compiler.write_text('fixture')
+            poison=root/'poison'
+            meta=dict(state=None,named_types={},functions=[dict(name='run',internal=False,
+                params=[dict(type={'kind':'list','element':{'kind':'u32'}})],result={'kind':'u32'})])
+            class Emitter:
+                directory=root;original=root/'source'
+                compiler_hash=hashlib.sha256(compiler.read_bytes()).hexdigest();code_hash=code_fingerprint()
+                options=SimpleNamespace(target='javascript',measure_processes=2,measure_timeout=30,
+                                        check_timeout=30,measurement_cache='auto')
+                references=0;emissions=0
+                def invoke(self,command,*args,**kwargs):
+                    if command=='run':
+                        self.references+=1
+                        return 6
+                    self.emissions+=1
+                    candidate=bool(json.loads(Path(args[1]).read_text())['steps'])
+                    Path(args[-1]).write_text("import fs from 'node:fs';export const metadata="+json.dumps(meta)+
+                        ';const candidate='+json.dumps(candidate)+
+                        ';export function call(name,args){if(candidate&&fs.existsSync('+json.dumps(str(poison))+
+                        '))return 99;return args[0].reduce((a,b)=>(a+b)>>>0,0);}')
+            Emitter.compiler=compiler
+            emitter=Emitter()
+            workload=root/'workload.json';workload.write_text(json.dumps(dict(schema=1,
+                phases={'call:run':[dict(function='run',args=[[1,2,3]])]},profile={'call:run':10},
+                workload=dict(shape={},distribution='controls',concurrency=1,residency='captured'))))
+            packages=[dict(input_core_sha256='c'*64,steps=[]),dict(input_core_sha256='c'*64,steps=[dict(kind='fixture')])]
+            controls=dict(policy(),processes=2,minimum_batch_ms=1,rounds=9,maximum_calls_per_sample=16)
+            def run(ids):return acquire(emitter,store,packages,[{},{}],ids,workload,controls)[3]
+            first=run(['a'*64,'b'*64])
+            self.assertFalse(first['timing_reuse']['hit'])
+            self.assertTrue(first['timing_reuse']['stored'])
+            second=run(['d'*64,'e'*64])
+            self.assertTrue(second['timing_reuse']['hit'])
+            self.assertEqual((emitter.references,emitter.emissions),(2,4))
+            self.assertEqual(second['acquisition']['processes'],2)
+            self.assertEqual(first['acquisition']['rows'][0]['complete_call_ns'],second['acquisition']['rows'][0]['complete_call_ns'])
+            self.assertEqual(second['timing_reuse']['fresh_validation']['rows'],[])
+            self.assertEqual(second['validated_measurements'],['d'*64,'e'*64])
+            poison.write_text('changed external state')
+            rejected=run(['d'*64,'e'*64])
+            self.assertFalse(rejected['timing_reuse']['hit'])
+            self.assertEqual(rejected['validated_measurements'],['d'*64])
+            self.assertIn('fresh complete output validation',rejected['timing_reuse']['declined'])
+            self.assertIsNone(rejected['timing_reuse']['stored'])
+            poison.unlink()
+            emitter.options.measurement_cache='off'
+            uncached=run(['d'*64,'e'*64])
+            self.assertFalse(uncached['timing_reuse']['enabled'])
+            self.assertFalse(uncached['timing_reuse']['hit'])
+
     def test_reference_receipts_require_exact_source_function_and_fingerprint(self):
         valid=dict(schema=1,semantics='ink-reference-call-v1',input_core_sha256='a'*64,selected_core_sha256='a'*64,
                    function='run',input_sha256='b'*64,value={'F32Bits':0x80000000})
