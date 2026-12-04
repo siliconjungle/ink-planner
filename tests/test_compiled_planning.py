@@ -163,6 +163,18 @@ class RecursivePlans(unittest.TestCase):
         first=dict(baseline,maintained=dict(package_sha256='b'*64,keeps=['total']))
         second=dict(baseline,maintained=dict(package_sha256='c'*64,keeps=['total']))
         self.assertEqual(len({fingerprint(baseline),fingerprint(first),fingerprint(second)}),3)
+    def test_distinct_checked_row_indexes_remain_distinct_search_states(self):
+        initial=dict(steps=[])
+        def check(packet):
+            return dict(source='a'*64,relations=None if not packet['steps']else dict(package_sha256=packet['steps'][-1]['package']['identity'],joins=['total'],projections=2))
+        def expand(state,_):
+            if state['relations']is None:
+                for identity in ['b'*64,'c'*64]:yield dict(status='proposal',step=dict(kind='maintained_relations',package=dict(identity=identity)))
+        states,receipt=explore(initial,expand,check,lambda _:0)
+        self.assertEqual(len(states),3)
+        self.assertEqual(len(receipt['edges']),2)
+        from ink_planner.compiled_planning import fingerprint
+        self.assertEqual(fingerprint(dict(source='a'*64)),fingerprint(dict(source='a'*64,relations=None)))
     def test_semantic_search_instantiates_after_an_admitted_intermediate(self):
         from ink_planner.semantic_search import search
         from planner.tests.test_term_matching import var,term

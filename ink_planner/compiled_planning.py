@@ -116,8 +116,10 @@ def fingerprint(state):
     for package in state.get('properties',[]):
         for fact in package['facts']:
             facts.add(identity({k:v for k,v in fact.items()if k!='proof'}))
-    return identity(dict(source=state['source'],representation=(state.get('representation')or{}).get('representation'),
-        definitions=state.get('definition_choices')or{},physical=state.get('physical'),maintained=state.get('maintained'),protocol=protocol_identity(state.get('protocol')),route=state.get('route'),resources=state.get('resources'),properties=sorted(facts)))
+    key=dict(source=state['source'],representation=(state.get('representation')or{}).get('representation'),
+        definitions=state.get('definition_choices')or{},physical=state.get('physical'),maintained=state.get('maintained'),protocol=protocol_identity(state.get('protocol')),route=state.get('route'),resources=state.get('resources'),properties=sorted(facts))
+    if state.get('relations')is not None:key['relations']=state['relations']
+    return identity(key)
 
 def explore(initial,expand,check,priority,budget=16384,state_limit=4096,time_seconds=3600,memory_bytes=512_000_000,expansion_limit=32,priority_epoch=None):
     """The callback boundary admits complete proof chains, never hash equality.
