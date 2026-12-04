@@ -36,6 +36,10 @@
     {
       "path": "bench/learning/evidence",
       "reason": "Compact reproducibility and positive/negative pilot evidence"
+    },
+    {
+      "path": "bench/learning/evaluation-ledger.sqlite",
+      "reason": "Durable single-use evaluation claims and exposures; preserve across experiments, separately from disposable indexes"
     }
   ],
   "safe_to_remove": [
@@ -126,6 +130,22 @@
     {
       "path": "build/learning-provider-preflight-v2.log",
       "reason": "Owned availability/protocol control; raw replies, usage and checker verdict retained in published evidence"
+    },
+    {
+      "path": "build/lib",
+      "reason": "Owned wheel validation copy or log; verified package source/content and build evidence retained"
+    },
+    {
+      "path": "build/bdist.macosx-14.0-arm64",
+      "reason": "Owned wheel validation copy or log; verified package source/content and build evidence retained"
+    },
+    {
+      "path": "build/learning-build-deps.log",
+      "reason": "Owned wheel validation copy or log; verified package source/content and build evidence retained"
+    },
+    {
+      "path": "build/learning-wheel.log",
+      "reason": "Owned wheel validation copy or log; verified package source/content and build evidence retained"
     }
   ]
 }

@@ -146,8 +146,13 @@ python3 -m ink_planner.learning_benchmark calibrate \
 python3 -m ink_planner.learning_benchmark freeze --output build/learning-run
 python3 -m ink_planner.learning_benchmark evaluate \
   --output build/learning-run --projects-root planner/bench/learning/pilot-projects \
-  --split validation --ledger research/learning-evaluation-ledger.sqlite --repeats 3
+  --split validation --ledger planner/bench/learning/evaluation-ledger.sqlite --repeats 3
 ```
+
+The published pilot validation is already consumed in the committed ledger.
+These commands describe the workflow; register fresh projects and families for a
+new evaluation, and retain the same durable ledger. Offline replay of archived
+packets is a reproduction check, not a new held-out comparison.
 
 The committed pilot contains published complete Ink modules, not complete upstream
 applications. Its reserved final entries are metadata only and are not
