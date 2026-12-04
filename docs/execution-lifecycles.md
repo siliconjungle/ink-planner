@@ -63,3 +63,36 @@ its actual overlap. Adding isolated kernel times does not measure a parallel
 critical path. Schedule export from runtime, complete-history acquisition,
 held-out decisions and workload benchmarks remain required integration work.
 The policy tests alone establish no speedup and enable no new default choice.
+
+## Runtime recording import
+
+`ink-runtime` exports `EXECUTION_RECORDER_JS`, the standalone explicit offline
+region recorder. `createExecutionRecorder` takes a scope, preparation boundary
+and a monotonic BigInt nanosecond clock. Its `region` method runs exactly the
+requested synchronous/asynchronous callback and records a nonoverlapping complete
+region. Regions declare actual resource owners/uses/releases; aliases refer to
+one owner. Failure invalidates the recording. It performs no plan search,
+speculative invocation or automatic backend change.
+
+`finish({elapsedNs})` includes an explicit recording/dispatch-overhead phase so
+all gaps between callbacks are charged and phase samples sum to the complete
+elapsed boundary. A missing boundary, leak, reused allocation, overlapping async
+region or backwards clock rejects. Prepared checking/compilation have explicit
+zero counts. Known transport allocations can use exact bytes; opaque private JS
+carriers use null. These are disclosed owner lifetimes, not garbage collection
+or total heap bounds. Process RSS remains a separate measurement.
+
+`ink_planner.execution_recordings.import_recordings` bounds and validates a whole
+acquisition, rejects changed scopes/lifetimes and incomplete elapsed/phase
+coverage, and produces the ordinary schema-2 profile and immutable observation
+objects for `representation_selection.rank`. The acquisition binds scope to
+actual generated artifacts, compiler/runtime/driver and the declared workload;
+the importer does not turn that provenance into a semantic witness. Only actual
+checker-admitted candidates may be executed or selected. A changed workload or
+preparation boundary cannot borrow these prices. Missing observations still keep
+the existing baseline.
+
+The distribution's `bench/four-expansions/execution_probe.py` connects this path
+to real separate-library and whole-source CPU controls, cold builds, exact
+complete results and fresh held-out processes. This initial consumer does not
+export device-resident allocation events or price GPU transfers/dispatch.
